@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { getSprintCount } from "@/lib/product-metrics";
+import { getEngagement, getFeatureCount, getNorthStar, getSprintCount, getVelocity } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
-import { actionButton, faceOnly } from "@/app/components/craft";
+import { actionButton, faceOnly, heat, tilt } from "@/app/components/craft";
 
 export const dynamic = "force-dynamic";
 
@@ -13,9 +13,35 @@ async function currentSprint(): Promise<number> {
   }
 }
 
+// A metric read that never fails the page: with no database the figure is 0.
+async function safely(read: () => Promise<number>): Promise<number> {
+  try {
+    return await read();
+  } catch {
+    return 0;
+  }
+}
+
+// The Reach figures, read by awaiting the product's own metric functions.
+async function reachFigures() {
+  const [northStar, engagement, velocity, features] = await Promise.all([
+    safely(() => getNorthStar()),
+    safely(() => getEngagement()),
+    safely(() => getVelocity()),
+    safely(() => getFeatureCount()),
+  ]);
+  return [
+    { id: "home.reach.north-star", label: "North star", value: northStar },
+    { id: "home.reach.engagement", label: "Engagement", value: engagement },
+    { id: "home.reach.velocity", label: "Velocity", value: velocity },
+    { id: "home.reach.features", label: "Features", value: features },
+  ];
+}
+
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
+  const figures = await reachFigures();
 
   return (
     <main className="pad">
@@ -70,6 +96,28 @@ export default async function Home() {
           <p style={{ margin: "0 0 0.5rem" }}>Press Begin to answer one question about why you came.</p>
           <p style={{ margin: 0 }}>Your answer is counted as a number, and nothing you type is kept.</p>
         </section>
+      </Scene>
+      <Scene>
+        <Reveal>
+          <section data-element="home.reach" className="panel" style={{ margin: "3rem 0 0" }}>
+            <h2 className="heading" style={{ margin: "0 0 1rem" }}>
+              Reach
+            </h2>
+            <div className="metrics">
+              {figures.map((f) => (
+                <div key={f.id} className="metric" data-element={f.id}>
+                  <span className="label">{f.label}</span>
+                  <span className="value" style={{ ...tilt(1), ...heat, paddingLeft: "0.5rem" }}>
+                    {f.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <Link href="/reach" data-element="home.reach.link" data-action="main" className="mono" style={{ ...actionButton, marginTop: "1.25rem" }}>
+              Give reach
+            </Link>
+          </section>
+        </Reveal>
       </Scene>
     </main>
   );
