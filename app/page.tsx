@@ -26,7 +26,7 @@ export default async function Home() {
         </Layer>
         <Reveal>
           <div data-element="home.scaffold">
-            <div data-element="home.scaffold.update">
+            <div data-element="home.scaffold.update" style={{ marginLeft: "min(40%, 20rem)" }}>
               <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
@@ -56,7 +56,7 @@ export default async function Home() {
           </div>
         </Reveal>
         <Reveal>
-          <div data-element="home.begin.reading" style={{ maxWidth: "64ch", transform: "rotate(0.6deg)", transformOrigin: "left top" }}>
+          <div data-element="home.begin.reading" style={{ maxWidth: "64ch", marginTop: "24px", transform: "rotate(0.6deg)", transformOrigin: "left top" }}>
             <p className="prose">This box starts the begin flow.</p>
             <p className="prose">It asks one question and takes one press.</p>
             <p className="prose">Nothing is asked for; only counts are kept.</p>
