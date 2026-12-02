@@ -153,6 +153,11 @@ export default async function Home() {
           </section>
         </Reveal>
       </Scene>
+      <section data-element="home.ink-link" style={{ margin: "3rem 0 0" }}>
+        <Link href="/essence/ink" className="label">
+          Ink and sizes ledger
+        </Link>
+      </section>
     </main>
   );
 }
