@@ -28,7 +28,7 @@ export default async function Home() {
         </Layer>
         <Reveal>
           <div data-element="home.scaffold">
-            <div data-element="home.scaffold.update">
+            <div data-element="home.scaffold.update" style={{ marginLeft: "-1.5rem", marginBottom: "4rem" }}>
               <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
@@ -45,7 +45,7 @@ export default async function Home() {
                 </p>
               </Reversal>
             </div>
-            <div data-element="home.scaffold.bars" style={{ marginTop: "2.5rem" }}>
+            <div data-element="home.scaffold.bars" style={{ marginTop: "2.5rem", marginBottom: "48px" }}>
               <Deprecated era={era} sprint={2} />
             </div>
             <div data-element="home.scaffold.lower" style={{ marginBottom: "2.5rem" }}>
