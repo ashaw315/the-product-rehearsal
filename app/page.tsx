@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
+import { actionButton, faceOnly } from "@/app/components/craft";
 
 export const dynamic = "force-dynamic";
 
@@ -58,8 +60,16 @@ export default async function Home() {
             <Deprecated era={era} sprint={2} />
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
+            <Link href="/begin" data-element="home.scaffold.begin" data-action="main" className="mono" style={{ ...actionButton, marginTop: "1.25rem" }}>
+              Begin
+            </Link>
           </div>
         </Reveal>
+        <section data-element="home.plain" style={{ ...faceOnly, margin: "2rem 0 0", fontSize: "1.05rem", lineHeight: 1.55, maxWidth: "64ch" }}>
+          <p style={{ margin: "0 0 0.5rem" }}>The box above says what the product is building.</p>
+          <p style={{ margin: "0 0 0.5rem" }}>Press Begin to answer one question about why you came.</p>
+          <p style={{ margin: 0 }}>Your answer is counted as a number, and nothing you type is kept.</p>
+        </section>
       </Scene>
     </main>
   );
