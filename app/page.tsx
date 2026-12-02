@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
+import { Reach, readReachFigures } from "@/app/components/Reach";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ async function currentSprint(): Promise<number> {
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
+  const figures = await readReachFigures();
 
   return (
     <main className="pad">
@@ -74,6 +76,11 @@ export default async function Home() {
             Begin
           </Link>
         </div>
+      </Scene>
+      <Scene className="reach">
+        <Reveal>
+          <Reach figures={figures} />
+        </Reveal>
       </Scene>
     </main>
   );
