@@ -25,7 +25,8 @@ export default async function BrandEras() {
               <h2 className="heading" style={{ margin: "0.4rem 0" }}>
                 {era.name}
               </h2>
-              <p className="heading" style={{ margin: 0, fontWeight: "var(--era-weight)" }}>
+              {/* The Harbor Lantern line already fills the panel, so its breaks are balanced to end without a lone word. */}
+              <p className="heading" style={{ margin: 0, fontWeight: "var(--era-weight)", textWrap: i === 1 ? "balance" : undefined }}>
                 {era.statement}
               </p>
             </li>
