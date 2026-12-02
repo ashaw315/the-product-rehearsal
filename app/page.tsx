@@ -31,6 +31,24 @@ export default async function Home() {
               </Reversal>
             </div>
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
+              <Reversal sprint={4} department="Essence" rotate={0} anchor="start" scale={1}>
+                <div
+                  data-element="home.scaffold.brand.card"
+                  style={{
+                    padding: "0.75rem 1rem",
+                    background: "var(--era-second)",
+                    color: "var(--era-ink)",
+                    borderLeft: "10px solid var(--era-accent)",
+                    fontWeight: "var(--era-weight)",
+                    maxWidth: "100%",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  <p className="label" style={{ margin: 0 }}>
+                    The foundation card stays square to the grid, in one solid color, with one line of type and no tilt.
+                  </p>
+                </div>
+              </Reversal>
               <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
                 <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
                   <p className="prose" style={{ margin: 0 }}>
@@ -41,6 +59,7 @@ export default async function Home() {
                   </p>
                 </div>
               </Reversal>
+              <Deprecated era={era} sprint={4} />
             </div>
             <div data-element="home.scaffold.growth">
               <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={1.05}>
