@@ -48,6 +48,7 @@ describe("the homepage rebalance", () => {
   });
 
   it("keeps the Sprint 2 Growth card inside the grid: no scale past 1 and a small tilt", async () => {
+    // The Growth card's own rotation and scale are unchanged by the Sprint 3 rebalance.
     const html = await render();
     const start = html.indexOf('data-element="home.scaffold.growth"');
     const card = html.slice(start, start + 400);

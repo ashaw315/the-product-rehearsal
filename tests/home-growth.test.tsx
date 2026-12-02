@@ -65,12 +65,11 @@ describe("the Growth update over the Foundation card (PM-2-3)", () => {
     expect(html).toContain(ANSWER);
   });
 
-  it("sets the answer at least twice the size of the original card text", async () => {
+  it("sets the answer at the same scale as the Sprint 3 card's text, so it does not rival the hero", async () => {
     const html = await render();
-    const answer = html.match(/<p style="font-size:([\d.]+)rem[^"]*">This card marks/);
+    const answer = html.match(/<p class="prose" style="margin:0">This card marks/);
     expect(answer).not.toBeNull();
-    const originalSize = 1.05; // .prose, the size the original card's text is set at
-    expect(Number(answer![1])).toBeGreaterThanOrEqual(originalSize * 2);
+    expect(html).not.toMatch(/font-size:2\.25rem/);
   });
 
   it("keeps the original card, the striped bar and the earlier deprecation beneath the update", async () => {

@@ -71,9 +71,10 @@ describe("Brand's update over the foundation card (PM-3-6)", () => {
     expect(html).toContain("Updated in Sprint 2 by Growth");
   });
 
-  it("uses the reversal's rotation and scale as the design director set them", async () => {
+  it("does not tilt, as its own text says, and keeps the scale the design director set", async () => {
     const card = brandCard(await render());
-    expect(card).toContain("transform:rotate(-1.2deg) scale(0.95)");
+    expect(card).toContain("transform:rotate(0deg) scale(0.95)");
+    expect(card).not.toContain("rotate(-1.2deg)");
     expect(card).toContain("transform-origin:left top");
   });
 

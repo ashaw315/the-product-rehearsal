@@ -59,7 +59,7 @@ export default async function Home() {
               </Reversal>
             </div>
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
-              <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
+              <Reversal sprint={3} department="Brand" rotate={0} anchor="start" scale={0.95}>
                 <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
                   <p className="prose" style={{ margin: 0 }}>
                     The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
@@ -75,7 +75,7 @@ export default async function Home() {
                 <p className="label" style={{ color: "var(--era-accent)", margin: "0 0 0.5rem" }}>
                   Updated in Sprint 2 by Growth
                 </p>
-                <p style={{ fontSize: "2.25rem", lineHeight: 1.2, margin: 0 }}>
+                <p className="prose" style={{ margin: 0 }}>
                   This card marks the foundation the product was built on in Sprint 0. The striped bar below it marks what
                   Sprint 1 replaced, and it stays visible so the change is on the record. Growth has made the meaning larger
                   so it can be read at a glance.
