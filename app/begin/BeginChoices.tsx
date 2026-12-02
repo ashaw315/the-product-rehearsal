@@ -80,6 +80,11 @@ export default function BeginChoices() {
           ))}
         </ul>
       ) : null}
+      <p style={{ margin: "0 0 1.5rem" }}>
+        <Link href="/begin/tally" className="label">
+          See what other visitors chose
+        </Link>
+      </p>
       <Link href="/" className="label">
         Back to the homepage
       </Link>
