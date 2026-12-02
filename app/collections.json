@@ -8,6 +8,10 @@
     "begin-answers": {
       "kind": "choice",
       "choices": ["look around", "read the record", "build something"]
+    },
+    "reach-presses": {
+      "kind": "count",
+      "cap": 20000
     }
   }
 }
