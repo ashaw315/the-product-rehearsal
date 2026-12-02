@@ -1,4 +1,15 @@
 {
   "about": "The feature store's collections. Add one entry per collection a feature needs; never change or remove an entry once it ships. kind is count, choice (list its choices) or number (give min and max). cap is the most entries it may hold (5000 unless set, 20000 at most).",
-  "collections": {}
+  "collections": {
+    "begin-choices": {
+      "kind": "choice",
+      "label": "What brought a visitor to /begin, one press per visitor",
+      "choices": ["look around", "read the record", "build something"]
+    },
+    "begin-answers": {
+      "kind": "choice",
+      "label": "The answers to the one question on /begin, shown on /begin/tally",
+      "choices": ["look around", "read the record", "build something"]
+    }
+  }
 }
