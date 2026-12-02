@@ -35,6 +35,25 @@
         "/specs/2": "/archive/sprint-0002/specs/2",
         "/status": "/archive/sprint-0002/status"
       }
+    },
+    {
+      "sprint": 3,
+      "era": 1,
+      "routes": {
+        "/": "/archive/sprint-0003",
+        "/changelog": "/archive/sprint-0003/changelog",
+        "/eras": "/archive/sprint-0003/eras",
+        "/evolution": "/archive/sprint-0003/evolution",
+        "/org": "/archive/sprint-0003/org",
+        "/press": "/archive/sprint-0003/press",
+        "/research": "/archive/sprint-0003/research",
+        "/roadmap": "/archive/sprint-0003/roadmap",
+        "/specs": "/archive/sprint-0003/specs",
+        "/specs/1": "/archive/sprint-0003/specs/1",
+        "/specs/2": "/archive/sprint-0003/specs/2",
+        "/specs/3": "/archive/sprint-0003/specs/3",
+        "/status": "/archive/sprint-0003/status"
+      }
     }
   ]
 }
