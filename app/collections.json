@@ -20,6 +20,11 @@
       "kind": "choice",
       "label": "Whether the product is still the one it was on its first day: yes or no",
       "choices": ["yes", "no"]
+    },
+    "reach-choices": {
+      "kind": "choice",
+      "label": "The one reach choice a visitor adds on /reach/choose",
+      "choices": ["reach more people", "reach people more deeply", "keep the reach as it is"]
     }
   }
 }

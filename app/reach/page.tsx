@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { readTally } from "@/app/components/store-read";
 import { faceOnly } from "@/app/components/craft";
 import ReachPress from "./ReachPress";
@@ -16,6 +17,11 @@ export default async function Reach() {
           Give reach
         </h1>
         <ReachPress initial={reach.total} />
+        <p style={{ margin: "2rem 0 0" }}>
+          <Link href="/reach/choose" data-element="reach.choose-link">
+            Choose one reach
+          </Link>
+        </p>
       </section>
     </main>
   );
