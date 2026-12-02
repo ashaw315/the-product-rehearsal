@@ -48,6 +48,29 @@ export default async function Home() {
           </div>
         </Reveal>
       </Scene>
+      <Scene className="reading">
+        <Reveal>
+          <section data-element="home.reading" style={{ maxWidth: "64ch", margin: "2rem 0 0" }}>
+            <p style={{ margin: 0 }}>The box above says what the product is, in its own words.</p>
+            <p style={{ margin: 0 }}>Each update is placed over the last, and the record keeps both.</p>
+            <p style={{ margin: 0 }}>Press Begin to answer one question and go on.</p>
+            <a
+              data-element="home.reading.begin"
+              href="/begin"
+              style={{
+                display: "inline-block",
+                marginTop: "1rem",
+                padding: "0.6rem 1.1rem",
+                background: "var(--era-accent)",
+                color: "var(--era-ground)",
+                textDecoration: "none",
+              }}
+            >
+              Begin
+            </a>
+          </section>
+        </Reveal>
+      </Scene>
     </main>
   );
 }
