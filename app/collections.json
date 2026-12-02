@@ -10,6 +10,11 @@
       "kind": "choice",
       "label": "The answers to the one question on /begin, shown on /begin/tally",
       "choices": ["look around", "read the record", "build something"]
+    },
+    "reach-presses": {
+      "kind": "count",
+      "label": "Each press of Give reach on /reach adds one to the total reach",
+      "cap": 20000
     }
   }
 }
