@@ -16,7 +16,10 @@ export default function Begin() {
         What brought you here today?
       </h1>
       <BeginChoices />
-      <p data-element="begin.back" style={{ margin: "2.5rem 0 0" }}>
+      <p data-element="begin.tally-link" style={{ margin: "2.5rem 0 0" }}>
+        <Link href="/begin/tally">See what other visitors chose</Link>
+      </p>
+      <p data-element="begin.back" style={{ margin: "1rem 0 0" }}>
         <Link href="/">Back to the homepage</Link>
       </p>
     </main>

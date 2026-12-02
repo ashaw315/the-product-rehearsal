@@ -6,8 +6,9 @@ import type { Tally } from "@/lib/store";
 import { BEGIN_CHOICES } from "./choices";
 
 // The one question's three choices. Each press adds one count to its choice in
-// the begin-choices collection, then shows the three counts. No free text is
-// taken or stored.
+// begin-choices, which the page shows, and one to begin-answers, which the
+// tally page reads. Then it shows the three counts. No free text is taken or
+// stored.
 export default function BeginChoices() {
   const [tally, setTally] = useState<Tally | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -15,7 +16,11 @@ export default function BeginChoices() {
   async function press(value: string) {
     setError(null);
     try {
-      setTally(await send("begin-choices", { choice: value }));
+      const [shown] = await Promise.all([
+        send("begin-choices", { choice: value }),
+        send("begin-answers", { choice: value }),
+      ]);
+      setTally(shown);
     } catch (caught) {
       setError((caught as Error).message);
     }

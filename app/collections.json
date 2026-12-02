@@ -4,6 +4,10 @@
     "begin-choices": {
       "kind": "choice",
       "choices": ["look around", "read the record", "build something"]
+    },
+    "begin-answers": {
+      "kind": "choice",
+      "choices": ["look around", "read the record", "build something"]
     }
   }
 }
