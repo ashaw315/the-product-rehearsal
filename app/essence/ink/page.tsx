@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getAllMetrics } from "@/lib/product-metrics";
-import { faceOnly, tilt } from "@/app/components/craft";
+import { faceOnly } from "@/app/components/craft";
 import { HOME_ELEMENTS, SIZES, inkOf } from "./elements";
 
 export const dynamic = "force-dynamic";
@@ -38,13 +38,13 @@ export default async function InkLedger() {
               key={r.id}
               data-element={`essence.ink.row.${r.id.replace(/^home\./, "").replace(/\./g, "-")}`}
               className="panel"
-              style={{ ...tilt(1), display: "grid", gridTemplateColumns: "minmax(0, 2fr) 1fr 1fr", gap: "1rem", alignItems: "baseline", fontSize: "1.1rem" }}
+              style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) 1fr 1fr", gap: "1rem", alignItems: "baseline", fontSize: "1.1rem" }}
             >
               <span className="mono">{r.id}</span>
-              <span>
+              <span style={{ textAlign: "right" }}>
                 ink <span className="mono">{r.ink}</span>
               </span>
-              <span>
+              <span style={{ textAlign: "right" }}>
                 size <span className="mono">{SIZES[r.size]}</span>
               </span>
             </li>
