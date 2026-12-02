@@ -6,7 +6,7 @@ import { brief, budgetFor, isEraStart, BUDGET, ERA_SPRINT_BUDGET } from "../loop
 import { prBody, prTitle } from "../loop/pr-body.mjs";
 import { ticketsInCommits } from "../loop/finish-build.mjs";
 import { needsAlert, statusLine } from "../loop/status.mjs";
-import { check, PROTECTED, elementIds, ratchetHolds, sprintOfBranch, collectionsHold } from "../../ci/guard.mjs";
+import { check, PROTECTED, elementIds, ratchetHolds, sprintOfBranch, collectionsHold, refs } from "../../ci/guard.mjs";
 import { matches, wordsFrom } from "../../ci/word-scan.mjs";
 
 const cal = calendar({});
@@ -107,6 +107,9 @@ test("the brief gives the engineer the tickets and the rules, and nothing else",
 test("the pull request has a clean title and the standard sections", () => {
   assert.equal(prTitle(3, "  A release index. "), "Sprint 3: A release index");
   assert.equal(prTitle(3, ""), "Sprint 3: Weekly release");
+  assert.equal(prTitle(3, "Sprint 3: Say more with less."), "Sprint 3: Say more with less");
+  assert.equal(prTitle(12, "sprint 12 - The index"), "Sprint 12: The index");
+  assert.equal(prTitle(3, "Sprint planning, done right"), "Sprint 3: Sprint planning, done right");
   const body = prBody({
     sprint: { number: 3, department: "Brand", pm_name: "R. Ito", pm_title: "Head of Brand", prd: { proposed_solution: "We add an index.", success_metrics: ["getFeatureCount() grows."] } },
     tickets,
@@ -193,4 +196,20 @@ test("the word scan matches whole words in any case and reports only line number
   assert.deepEqual(words, ["alpha", "beta", "gamma"]);
   assert.deepEqual(matches("one\nan ALPHA here\nalphabet\nbeta.\nnot betamax", words), [2, 4]);
   assert.deepEqual(wordsFrom(undefined), []);
+});
+
+test("the loop names the guard's branches in its own variables", () => {
+  const here = () => "sprint-3-build";
+  // A rebalance: GitHub leaves its own variables empty outside a pull request.
+  assert.deepEqual(refs({ GUARD_BASE: "sprint-3-build", GITHUB_BASE_REF: "" }, here), {
+    base: "sprint-3-build",
+    branch: "sprint-3-build",
+  });
+  assert.deepEqual(refs({ GUARD_HEAD: "sprint-4-build" }, here), { base: "main", branch: "sprint-4-build" });
+  // A pull request in CI: GitHub's own are used.
+  assert.deepEqual(refs({ GITHUB_BASE_REF: "main", GITHUB_HEAD_REF: "sprint-5-build" }, here), {
+    base: "main",
+    branch: "sprint-5-build",
+  });
+  assert.deepEqual(refs({}, here), { base: "main", branch: "sprint-3-build" });
 });
