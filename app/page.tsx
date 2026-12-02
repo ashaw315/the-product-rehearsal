@@ -34,7 +34,7 @@ export default async function Home() {
               </Reversal>
             </div>
             <div data-element="home.scaffold.growth">
-              <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={1.05}>
+              <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={0.95}>
                 <p className="label" style={{ color: "var(--era-accent)", margin: "0 0 0.5rem" }}>
                   Updated in Sprint 2 by Growth
                 </p>
@@ -45,9 +45,13 @@ export default async function Home() {
                 </p>
               </Reversal>
             </div>
-            <Deprecated era={era} sprint={2} />
-            <Scaffold label="Building" />
-            <Deprecated era={era} sprint={1} />
+            <div data-element="home.scaffold.bars" style={{ marginTop: "2.5rem" }}>
+              <Deprecated era={era} sprint={2} />
+            </div>
+            <div data-element="home.scaffold.lower" style={{ marginBottom: "2.5rem" }}>
+              <Scaffold label="Building" />
+              <Deprecated era={era} sprint={1} />
+            </div>
           </div>
         </Reveal>
         <div data-element="home.reading" style={{ borderTop: "var(--era-rule)", paddingTop: "1.25rem", maxWidth: "64ch" }}>
