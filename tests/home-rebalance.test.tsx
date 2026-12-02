@@ -42,11 +42,19 @@ describe("the homepage rebalance (Sprint 1)", () => {
     getSprintCount.mockResolvedValue(1);
   });
 
-  it("shifts the update patch right, away from the stamp and band", async () => {
+  it("moves the update patch into the right column, centred, directly above the band", async () => {
     const html = await render();
     const update = html.match(/<div data-element="home\.scaffold\.update"[^>]*>/);
     expect(update).not.toBeNull();
-    expect(update![0]).toContain("margin-left:min(40%, 20rem)");
+    // The scaffold is a two-column grid; the patch sits in column 2, centred,
+    // in the row above the deprecated band.
+    expect(html).toContain("display:grid;grid-template-columns:1fr 1fr");
+    expect(update![0]).toContain("grid-column:2");
+    expect(update![0]).toContain("grid-row:2");
+    expect(update![0]).toContain("justify-self:center");
+    // Its bottom margin clears the 1.5 degree turn and the 6px shadow, plus one rule width.
+    expect(update![0]).toContain("margin-bottom:calc(0.5rem + 6px + 1px)");
+    expect(html.indexOf('data-element="home.scaffold.update"')).toBeLessThan(html.indexOf("Deprecated in Sprint 1"));
     // The patch keeps its slight rotation.
     expect(html).toContain("rotate(1.5deg)");
   });

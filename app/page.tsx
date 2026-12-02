@@ -25,14 +25,32 @@ export default async function Home() {
           </div>
         </Layer>
         <Reveal>
-          <div data-element="home.scaffold">
-            <div data-element="home.scaffold.update" style={{ marginLeft: "min(40%, 20rem)" }}>
+          <div
+            data-element="home.scaffold"
+            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", rowGap: 0 }}
+          >
+            <div
+              data-element="home.scaffold.update"
+              style={{
+                gridColumn: 2,
+                gridRow: 2,
+                justifySelf: "center",
+                // The patch turns 1.5 degrees about its top-left corner, so its
+                // lowest corner drops about 0.026 of its width, and its 6px shadow
+                // falls below it. The margin clears both, plus one rule width.
+                marginBottom: "calc(0.5rem + 6px + 1px)",
+              }}
+            >
               <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
             </div>
-            <Scaffold label="Building" />
-            <Deprecated era={era} sprint={1} />
+            <div style={{ gridColumn: 1, gridRow: 1, justifySelf: "start" }}>
+              <Scaffold label="Building" />
+            </div>
+            <div style={{ gridColumn: "1 / -1", gridRow: 3 }}>
+              <Deprecated era={era} sprint={1} />
+            </div>
           </div>
         </Reveal>
       </Scene>
