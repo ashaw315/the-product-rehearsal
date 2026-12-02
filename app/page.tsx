@@ -142,6 +142,22 @@ export default async function Home() {
           </section>
         </Reveal>
       </Scene>
+      <Scene className="brand-history">
+        <Reveal>
+          <section
+            data-element="home.brand-history"
+            style={{ margin: "4rem 0 0", padding: "2rem 0 0", borderTop: "var(--rule)" }}
+          >
+            <h2 className="heading" data-element="home.brand-history.title" style={{ margin: "0 0 1rem" }}>
+              Where the brand has been
+            </h2>
+            <p style={{ margin: 0 }}>
+              The eras page lists the three brand statements, oldest first, and what changed between them.{" "}
+              <a href="/brand/eras">Brand eras</a>
+            </p>
+          </section>
+        </Reveal>
+      </Scene>
     </main>
   );
 }
