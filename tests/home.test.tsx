@@ -54,10 +54,12 @@ describe("the homepage at Sprint 0", () => {
     expect(html).toContain("Building");
   });
 
-  it("shows no dashboard: no metric tiles and no numbers beside the line", async () => {
+  it("shows no dashboard above the Reach section: no metric tiles beside the line", async () => {
+    // Sprint 3 (PM-3-3) adds the product's figures in their own Reach section,
+    // below the hero. Nothing above that section may read like a dashboard.
     getSprintCount.mockResolvedValue(0);
     const html = await render();
-    expect(html).not.toMatch(/metric|velocity|engagement|north star/i);
+    expect(html.slice(0, html.indexOf('data-element="home.reach"'))).not.toMatch(/metric|velocity|engagement|north star/i);
   });
 
   it("still renders when the database can't be reached", async () => {

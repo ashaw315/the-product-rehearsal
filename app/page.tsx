@@ -1,4 +1,10 @@
-import { getSprintCount } from "@/lib/product-metrics";
+import {
+  getEngagement,
+  getFeatureCount,
+  getNorthStar,
+  getSprintCount,
+  getVelocity,
+} from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -11,9 +17,31 @@ async function currentSprint(): Promise<number> {
   }
 }
 
+// One product figure, as text. A figure the store can't read shows a dash, so
+// the rest of the page still renders.
+async function figure(read: () => Promise<number>): Promise<string> {
+  try {
+    return String(await read());
+  } catch {
+    return "—";
+  }
+}
+
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
+  const [northStar, engagement, velocity, features] = await Promise.all([
+    figure(() => getNorthStar()),
+    figure(() => getEngagement()),
+    figure(() => getVelocity()),
+    figure(() => getFeatureCount()),
+  ]);
+  const reach = [
+    { id: "north-star", label: "North star", value: northStar },
+    { id: "engagement", label: "Engagement", value: engagement },
+    { id: "velocity", label: "Velocity", value: velocity },
+    { id: "features", label: "Features", value: features },
+  ];
 
   return (
     <main className="pad">
@@ -68,6 +96,36 @@ export default async function Home() {
             >
               Begin
             </a>
+          </section>
+        </Reveal>
+      </Scene>
+      <Scene className="reach">
+        <Reveal>
+          <section data-element="home.reach" style={{ margin: "3rem 0 0" }}>
+            <h2 className="heading" data-element="home.reach.title" style={{ margin: "0 0 1.5rem" }}>
+              Reach
+            </h2>
+            <div
+              className="rule-top"
+              data-element="home.reach.figures"
+              style={{ display: "flex", flexWrap: "wrap", gap: "2.5rem", paddingTop: "1.5rem" }}
+            >
+              {reach.map((r) => (
+                <div key={r.id} data-element={`home.reach.${r.id}`}>
+                  <p className="declarative" style={{ margin: 0 }}>
+                    {r.value}
+                  </p>
+                  <p className="label" style={{ color: "var(--era-accent)", margin: "0.5rem 0 0" }}>
+                    {r.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p style={{ margin: "1.5rem 0 0" }}>
+              <a data-element="home.reach.link" data-action="main" href="/reach">
+                Give reach
+              </a>
+            </p>
           </section>
         </Reveal>
       </Scene>
