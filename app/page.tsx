@@ -53,7 +53,7 @@ export default async function Home() {
         </Layer>
         <Reveal>
           <div data-element="home.scaffold">
-            <div data-element="home.scaffold.update">
+            <div data-element="home.scaffold.update" style={{ maxWidth: "100%", marginLeft: 0 }}>
               <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
@@ -90,9 +90,12 @@ export default async function Home() {
                   </div>
                 </Reversal>
               </div>
-              <Deprecated era={era} sprint={4} />
+              {/* A full card-height of air above the Sprint 4 band, so the stack breathes. */}
+              <div data-element="home.scaffold.brand.breath" style={{ paddingTop: "10rem" }}>
+                <Deprecated era={era} sprint={4} />
+              </div>
             </div>
-            <div data-element="home.scaffold.growth" style={{ paddingBottom: "1.5rem" }}>
+            <div data-element="home.scaffold.growth" style={{ paddingBottom: "1.5rem", maxWidth: "100%", marginLeft: 0 }}>
               <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={0.95}>
                 <p className="label" style={{ color: "var(--era-accent)", margin: "0 0 0.5rem" }}>
                   Updated in Sprint 2 by Growth
