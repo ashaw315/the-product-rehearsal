@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
@@ -34,6 +35,32 @@ export default async function Home() {
             <Deprecated era={era} sprint={1} />
           </div>
         </Reveal>
+        <div data-element="home.reading" style={{ borderTop: "var(--era-rule)", paddingTop: "1.25rem", maxWidth: "64ch" }}>
+          <p className="prose" style={{ fontWeight: 400, margin: "0 0 0.5rem" }}>
+            The box above marks the foundation this product was built on.
+          </p>
+          <p className="prose" style={{ fontWeight: 400, margin: "0 0 0.5rem" }}>
+            Begin asks one question: what brought you here today?
+          </p>
+          <p className="prose" style={{ fontWeight: 400, margin: "0 0 0.5rem" }}>
+            Your answer is counted as a choice, and no words are kept.
+          </p>
+          <Link
+            href="/begin"
+            className="label"
+            style={{
+              display: "inline-block",
+              marginTop: "1rem",
+              padding: "0.6rem 1.1rem",
+              borderRadius: "6px",
+              background: "var(--era-accent)",
+              color: "var(--era-ground)",
+              textDecoration: "none",
+            }}
+          >
+            Begin
+          </Link>
+        </div>
       </Scene>
     </main>
   );
