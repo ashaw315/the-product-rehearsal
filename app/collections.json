@@ -12,6 +12,10 @@
     "reach-presses": {
       "kind": "count",
       "cap": 20000
+    },
+    "day-one-answers": {
+      "kind": "choice",
+      "choices": ["yes", "no"]
     }
   }
 }
