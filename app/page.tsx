@@ -1,5 +1,5 @@
 import { getSprintCount } from "@/lib/product-metrics";
-import { Layer, Line, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
+import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,13 @@ export default async function Home() {
         </Layer>
         <Reveal>
           <div data-element="home.scaffold">
+            <div data-element="home.scaffold.update">
+              <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
+                <p className="prose">Foundation, Sprint 0</p>
+              </Reversal>
+            </div>
             <Scaffold label="Building" />
+            <Deprecated era={era} sprint={1} />
           </div>
         </Reveal>
       </Scene>
