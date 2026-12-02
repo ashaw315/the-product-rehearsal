@@ -54,6 +54,34 @@
         "/specs/3": "/archive/sprint-0003/specs/3",
         "/status": "/archive/sprint-0003/status"
       }
+    },
+    {
+      "sprint": 4,
+      "era": 1,
+      "routes": {
+        "/": "/archive/sprint-0004",
+        "/begin": "/archive/sprint-0004/begin",
+        "/begin/tally": "/archive/sprint-0004/begin/tally",
+        "/brand/colors": "/archive/sprint-0004/brand/colors",
+        "/brand/eras": "/archive/sprint-0004/brand/eras",
+        "/changelog": "/archive/sprint-0004/changelog",
+        "/eras": "/archive/sprint-0004/eras",
+        "/essence/ink": "/archive/sprint-0004/essence/ink",
+        "/essence/sizes": "/archive/sprint-0004/essence/sizes",
+        "/evolution": "/archive/sprint-0004/evolution",
+        "/org": "/archive/sprint-0004/org",
+        "/press": "/archive/sprint-0004/press",
+        "/reach": "/archive/sprint-0004/reach",
+        "/reach/choose": "/archive/sprint-0004/reach/choose",
+        "/research": "/archive/sprint-0004/research",
+        "/roadmap": "/archive/sprint-0004/roadmap",
+        "/specs": "/archive/sprint-0004/specs",
+        "/specs/1": "/archive/sprint-0004/specs/1",
+        "/specs/2": "/archive/sprint-0004/specs/2",
+        "/specs/3": "/archive/sprint-0004/specs/3",
+        "/specs/4": "/archive/sprint-0004/specs/4",
+        "/status": "/archive/sprint-0004/status"
+      }
     }
   ]
 }
