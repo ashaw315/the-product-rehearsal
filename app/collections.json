@@ -15,6 +15,11 @@
       "kind": "count",
       "label": "Each press of Give reach on /reach adds one to the total reach",
       "cap": 20000
+    },
+    "day-one-answers": {
+      "kind": "choice",
+      "label": "Whether the product is still the one it was on its first day: yes or no",
+      "choices": ["yes", "no"]
     }
   }
 }

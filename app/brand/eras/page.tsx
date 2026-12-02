@@ -1,0 +1,42 @@
+import { readTally } from "@/app/components/store-read";
+import { faceOnly } from "@/app/components/craft";
+import { BRAND_ERAS } from "./eras";
+import DayOneVote from "./DayOneVote";
+
+export const dynamic = "force-dynamic";
+
+// /brand/eras: the three Brand restatements, oldest first, and the day-one vote.
+// The counts are read from the store on every render.
+export default async function BrandEras() {
+  const tally = await readTally("day-one-answers");
+  const counts = { yes: tally.choices?.yes ?? 0, no: tally.choices?.no ?? 0 };
+
+  return (
+    <main className="pad">
+      <section data-element="brand.eras" style={{ ...faceOnly, maxWidth: "64rem" }}>
+        <h1 className="declarative" style={{ margin: "0 0 2rem" }}>
+          The brand, oldest first
+        </h1>
+        <ol data-element="brand.eras.list" style={{ listStyle: "none", padding: 0, margin: "0 0 2.5rem", display: "grid", gap: "1.25rem" }}>
+          {BRAND_ERAS.map((era, i) => (
+            <li key={era.name} className="panel" data-element={`brand.eras.era.${i + 1}`}>
+              <span className="label">Restatement {i + 1}</span>
+              <h2 className="heading" style={{ margin: "0.4rem 0" }}>
+                {era.name}
+              </h2>
+              <p className="heading" style={{ margin: 0, fontWeight: "var(--era-weight)" }}>
+                {era.statement}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <section data-element="brand.eras.day-one" className="panel">
+          <h2 className="heading" style={{ margin: "0 0 1rem" }}>
+            Is this still the product it was on its first day?
+          </h2>
+          <DayOneVote initial={counts} />
+        </section>
+      </section>
+    </main>
+  );
+}
