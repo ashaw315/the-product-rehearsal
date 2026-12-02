@@ -119,6 +119,21 @@ export default async function Home() {
           </section>
         </Reveal>
       </Scene>
+      <Scene>
+        <Reveal>
+          <section data-element="home.eras" className="panel" style={{ ...heat, margin: "3rem 0 0" }}>
+            <h2 className="heading" style={{ ...tilt(1), margin: "0 0 0.75rem" }}>
+              Where the brand has been
+            </h2>
+            <p className="prose" style={{ margin: "0 0 1.25rem" }}>
+              The eras page sets out each restatement of the brand, oldest first.
+            </p>
+            <Link href="/brand/eras" data-element="home.eras.link" data-action="main" className="mono" style={actionButton}>
+              Brand eras
+            </Link>
+          </section>
+        </Reveal>
+      </Scene>
     </main>
   );
 }
