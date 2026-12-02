@@ -29,9 +29,10 @@ export default async function Colors() {
         <h1 className="declarative" style={{ margin: "0 0 1.5rem" }}>
           Colour and stripe key
         </h1>
-        <div data-element="brand.colors.swatches" style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fill, minmax(18rem, 1fr))", marginBottom: "2.5rem" }}>
+        {/* Wrapping row: a short last row grows to fill the width, so no slot is left empty. */}
+        <div data-element="brand.colors.swatches" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2.5rem" }}>
           {TOKENS.map((token) => (
-            <div key={token} data-element={`brand.colors.swatch.${token.replace("--era-", "")}`}>
+            <div key={token} data-element={`brand.colors.swatch.${token.replace("--era-", "")}`} style={{ flex: "1 1 18rem" }}>
               <ColorSwatch name={token.replace("--era-", "")} value={vars[token]} cssVar={`var(${token})`} />
             </div>
           ))}
