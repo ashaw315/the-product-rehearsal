@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { eraForSprint, eraVars } from "@/design";
 import { faceOnly } from "@/app/components/craft";
@@ -52,6 +53,11 @@ export default async function Colors() {
           </ol>
         </section>
       </section>
+      <p style={{ margin: "2.5rem 0 0" }}>
+        <Link href="/brand/colors/check" data-element="brand.colors.check-link">
+          Check your reading of the key
+        </Link>
+      </p>
     </main>
   );
 }

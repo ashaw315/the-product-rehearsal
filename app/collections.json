@@ -25,6 +25,11 @@
       "kind": "choice",
       "label": "The one reach choice a visitor adds on /reach/choose",
       "choices": ["reach more people", "reach people more deeply", "keep the reach as it is"]
+    },
+    "stripe-checks": {
+      "kind": "choice",
+      "label": "Which stripe a visitor picks for the meaning on /brand/colors/check, one count per stripe",
+      "choices": ["hatched", "solid", "double", "heavy"]
     }
   }
 }
