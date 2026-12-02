@@ -1,6 +1,7 @@
 import { tally } from "@/lib/store";
 import { BRAND_ERAS } from "./statements";
 import DayOneVote from "./DayOneVote";
+import EraChanges from "./EraChanges";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,9 @@ export default async function BrandEras() {
           </li>
         ))}
       </ol>
+      <div style={{ margin: "3rem 0 0" }}>
+        <EraChanges />
+      </div>
       <DayOneVote initial={counts} />
     </main>
   );
