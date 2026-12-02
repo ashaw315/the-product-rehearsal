@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
@@ -32,6 +33,33 @@ export default async function Home() {
             </div>
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
+          </div>
+        </Reveal>
+      </Scene>
+      <Scene>
+        <Reveal>
+          <div data-element="home.begin" className="panel" style={{ display: "inline-block" }}>
+            <Link
+              href="/begin"
+              className="heading"
+              data-action="main"
+              style={{
+                display: "inline-block",
+                background: "var(--era-accent)",
+                color: "var(--era-ground)",
+                borderRadius: "var(--era-radius)",
+                padding: "0.6rem 1.2rem",
+              }}
+            >
+              Begin
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div data-element="home.begin.reading" style={{ maxWidth: "64ch", transform: "rotate(0.6deg)", transformOrigin: "left top" }}>
+            <p className="prose">This box starts the begin flow.</p>
+            <p className="prose">It asks one question and takes one press.</p>
+            <p className="prose">Nothing is asked for; only counts are kept.</p>
           </div>
         </Reveal>
       </Scene>
