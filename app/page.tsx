@@ -77,20 +77,23 @@ export default async function Home() {
                   </p>
                 </div>
               </Reversal>
-              <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
-                <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
-                  <p className="prose" style={{ margin: 0 }}>
-                    The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
-                    not run past the right edge of the screen. It states the ink figure of 0.245 and the reach figure of
-                    0.253 in full, with the same words the foundation wrote. It is era 1 of the brand, and it is read as the
-                    start of the record.
-                  </p>
-                </div>
-              </Reversal>
+              {/* Clears the Sprint 4 card's lower edge: the tilt lifts its top-right corner. */}
+              <div style={{ paddingTop: "2rem" }}>
+                <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
+                  <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
+                    <p className="prose" style={{ margin: 0 }}>
+                      The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
+                      not run past the right edge of the screen. It states the ink figure of 0.245 and the reach figure of
+                      0.253 in full, with the same words the foundation wrote. It is era 1 of the brand, and it is read as the
+                      start of the record.
+                    </p>
+                  </div>
+                </Reversal>
+              </div>
               <Deprecated era={era} sprint={4} />
             </div>
-            <div data-element="home.scaffold.growth">
-              <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={1.05}>
+            <div data-element="home.scaffold.growth" style={{ paddingBottom: "1.5rem" }}>
+              <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={0.95}>
                 <p className="label" style={{ color: "var(--era-accent)", margin: "0 0 0.5rem" }}>
                   Updated in Sprint 2 by Growth
                 </p>
@@ -101,8 +104,10 @@ export default async function Home() {
                 </p>
               </Reversal>
             </div>
-            <Deprecated era={era} sprint={3} />
-            <Deprecated era={era} sprint={2} />
+            <div style={{ maxWidth: "100%", overflow: "hidden" }}>
+              <Deprecated era={era} sprint={3} />
+              <Deprecated era={era} sprint={2} />
+            </div>
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
             <Link href="/begin" data-element="home.scaffold.begin" data-action="main" className="mono" style={{ ...actionButton, marginTop: "1.25rem" }}>
