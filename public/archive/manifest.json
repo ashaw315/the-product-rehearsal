@@ -6,7 +6,6 @@
       "era": 1,
       "routes": {
         "/": "/archive/sprint-0001",
-        "/begin": "/archive/sprint-0001/begin",
         "/changelog": "/archive/sprint-0001/changelog",
         "/eras": "/archive/sprint-0001/eras",
         "/evolution": "/archive/sprint-0001/evolution",
