@@ -17,12 +17,13 @@ export default function Begin() {
           </div>
         </Reveal>
         <Reveal>
-          <div style={{ maxWidth: "40rem", marginTop: "var(--space)" }}>
+          {/* The rows span the content column and start at the heading's text indent. */}
+          <div style={{ marginLeft: "calc(0.5rem + var(--space))", marginTop: "calc(var(--space) / 2)" }}>
             <BeginChoices />
           </div>
         </Reveal>
         <Reveal>
-          <div data-element="begin.back" style={{ marginTop: "var(--space)" }}>
+          <div data-element="begin.back" style={{ marginTop: "calc(var(--space) / 2)" }}>
             <Link href="/" className="label">
               Back to the homepage
             </Link>
