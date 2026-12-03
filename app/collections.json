@@ -3,6 +3,7 @@
   "collections": {
     "begin-choices": { "kind": "choice", "choices": ["look around", "read the record", "build something"] },
     "begin-answers": { "kind": "choice", "choices": ["look around", "read the record", "build something"] },
-    "reach-presses": { "kind": "count", "cap": 20000 }
+    "reach-presses": { "kind": "count", "cap": 20000 },
+    "day-one-answers": { "kind": "choice", "choices": ["yes", "no"] }
   }
 }

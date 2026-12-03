@@ -1,0 +1,29 @@
+// The brand record, oldest first. The three restatements carry their statement;
+// each statement is exactly ten words and begins with its era's name.
+export type BrandEra = { name: string; statement: string };
+
+export const BRAND_ERAS: BrandEra[] = [
+  { name: "Atlas Keel", statement: "Atlas Keel holds the product steady while the record grows." },
+  { name: "Harbor Lantern", statement: "Harbor Lantern guides visitors toward the record in plain view." },
+  { name: "Ember Compass", statement: "Ember Compass points the brand toward its next sprint warmly." },
+];
+
+// Every era on the record, oldest first. The later three have no restatement
+// in the record yet, so only their names are kept here.
+export const ERA_NAMES: string[] = [
+  "Atlas Keel",
+  "Harbor Lantern",
+  "Ember Compass",
+  "Cedar Meridian",
+  "Juniper Beacon",
+  "Slate Varden",
+];
+
+// The words of a statement, lower-cased, with punctuation removed.
+export function wordsOf(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
+}
