@@ -11,6 +11,11 @@
       "label": "Answers to the one question on /begin, read by the tally page",
       "choices": ["look around", "read the record", "build something"]
     },
+    "day-one-answers": {
+      "kind": "choice",
+      "label": "Yes or no: is the product still what it was on its first day",
+      "choices": ["yes", "no"]
+    },
     "reach-presses": {
       "kind": "count",
       "label": "Presses of Give reach on /reach",
