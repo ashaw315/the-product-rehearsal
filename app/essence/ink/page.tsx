@@ -57,6 +57,24 @@ export default async function InkLedger() {
           ))}
         </tbody>
       </table>
+      <section data-element="essence.ink.weight" id="ink-weight" style={{ maxWidth: "48rem", margin: "3rem 0 0" }}>
+        <h2 className="label" style={{ margin: "0 0 1.25rem", color: "var(--era-ink)" }}>
+          Ink weight
+        </h2>
+        {[...rows]
+          .sort((a, b) => b.ink - a.ink)
+          .map((r) => (
+            <div key={r.id} data-element={`essence.ink.weight.${slug(r.id)}`} style={{ margin: "0 0 1rem" }}>
+              <p className="label" style={{ margin: "0 0 0.4rem", color: "var(--era-ink)" }}>
+                {r.label}: {r.inkText}
+              </p>
+              <div style={{ width: `${(r.ink * 100).toFixed(1)}%`, height: "0.75rem", background: "var(--era-accent)" }} />
+            </div>
+          ))}
+        <a href="#ink-weight" data-action="main" data-element="essence.ink.weight.read">
+          Read ink weight
+        </a>
+      </section>
       <p data-element="essence.ink.count" style={{ margin: "2rem 0 0" }}>
         {HOMEPAGE_ELEMENTS.length} homepage elements
       </p>
