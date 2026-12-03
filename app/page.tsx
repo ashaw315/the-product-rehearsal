@@ -33,22 +33,34 @@ export default async function Home() {
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
               <div
                 data-element="home.scaffold.brand.update-slot"
-                style={{ width: "66%", marginLeft: "auto", maxWidth: "100%" }}
+                style={{ display: "grid", width: "100%", maxWidth: "100%" }}
               >
+                <Reversal sprint={8} department="Growth">
+                  <p className="label" style={{ margin: "0 0 0.5rem" }}>
+                    Updated in Sprint 8
+                  </p>
+                  <p className="prose" style={{ margin: 0 }}>
+                    This slot holds the newest decision for the brand. It sits at the full width of the card it replaces, and the
+                    decision it replaces stays visible beneath it, labeled Earlier decision.
+                  </p>
+                </Reversal>
+                <p className="label" style={{ margin: "1rem 0 0.5rem" }}>
+                  Earlier decision
+                </p>
                 <Reversal sprint={5} department="Growth">
                   <div
                     data-element="home.scaffold.brand.update"
                     style={{
                       padding: "1.25rem 1.5rem",
-                      background: "var(--era-accent)",
-                      color: "var(--era-ground)",
+                      background: "var(--era-ground)",
+                      color: "var(--era-ink)",
                       border: "1px solid var(--era-ink)",
                       borderRadius: "0",
                       maxWidth: "100%",
                       overflowWrap: "anywhere",
                     }}
                   >
-                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3 }}>
+                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3, color: "var(--era-ink)" }}>
                       The foundation card stays square to the grid, in one solid color, with one line of type and no tilt, and it is the largest card on the page, so it is the first thing a visitor reads.
                     </p>
                   </div>
