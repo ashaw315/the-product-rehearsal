@@ -22,6 +22,11 @@ describe("the reach page (PM-5-5)", () => {
     expect(html).not.toMatch(/<(input|select|textarea)/);
   });
 
+  it("links to the one-choice page at /reach/choose", async () => {
+    const html = renderToStaticMarkup(await Reach());
+    expect(html).toContain('href="/reach/choose"');
+  });
+
   it("shows the current count and the words about the total reach", async () => {
     const html = renderToStaticMarkup(await Reach());
     expect(tally).toHaveBeenCalledWith("reach-presses");

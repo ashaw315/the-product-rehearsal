@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CountPress from "@/app/components/CountPress";
 import { readTally } from "@/app/components/read-tally";
 
@@ -25,6 +26,9 @@ export default async function Reach() {
           />
         </section>
       </div>
+      <p data-element="reach.choose-link" style={{ margin: "2rem 0 0" }}>
+        <Link href="/reach/choose">Choose one</Link>
+      </p>
     </main>
   );
 }

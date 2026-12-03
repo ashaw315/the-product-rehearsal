@@ -20,6 +20,12 @@
       "kind": "choice",
       "label": "Is this still the first-day product, yes or no, as a count each",
       "choices": ["yes", "no"]
+    },
+    "reach-choices": {
+      "kind": "choice",
+      "label": "The one reach choice a visitor picks, as a count per choice",
+      "choices": ["visit", "read", "build"],
+      "cap": 5000
     }
   }
 }
