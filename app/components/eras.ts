@@ -19,6 +19,17 @@ export const ERA_NAMES: string[] = [
   "Slate Varden",
 ];
 
+// Each era's recorded day-one answer. The repository keeps no per-era record, so
+// these values are placeholders to be confirmed against the record before release.
+export const DAY_ONE_RECORD: Record<string, "yes" | "no"> = {
+  "Atlas Keel": "yes",
+  "Harbor Lantern": "yes",
+  "Ember Compass": "yes",
+  "Cedar Meridian": "yes",
+  "Juniper Beacon": "yes",
+  "Slate Varden": "yes",
+};
+
 // The words in `to` that are not in `from`, and the words in `from` that are not
 // in `to`. Each word is listed once, in the order it first appears. Words are
 // compared without regard to case or punctuation.

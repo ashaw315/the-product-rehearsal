@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Choose } from "../../components/Choose";
 import { readTally } from "../../components/store-read";
-import { BRAND_ERAS, diffWords } from "../../components/eras";
+import { BRAND_ERAS, DAY_ONE_RECORD, ERA_NAMES, diffWords } from "../../components/eras";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,21 @@ export default async function BrandEras() {
                 {era.name}
               </p>
               <p style={{ margin: 0 }}>{era.statement}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section data-element="brand.eras.kept" style={{ display: "grid", gap: "1.5rem", maxWidth: "48rem", marginTop: "3rem" }}>
+        <h2 className="heading" style={{ margin: 0, fontSize: "1.4rem" }}>
+          Eras kept on the page
+        </h2>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "1.5rem" }}>
+          {ERA_NAMES.map((name) => (
+            <li key={name} data-element={`brand.eras.kept.${name.toLowerCase().replace(/\s+/g, "-")}`}>
+              <p className="label" style={{ margin: "0 0 0.35rem" }}>
+                {name}
+              </p>
+              <p style={{ margin: 0 }}>Day-one answer: {DAY_ONE_RECORD[name]}</p>
             </li>
           ))}
         </ol>
