@@ -13,7 +13,7 @@ export default async function BeginTally() {
   const largest = Math.max(1, ...rows.map((r) => r.count));
 
   return (
-    <main className="pad" data-element="begin.tally.page" style={{ textAlign: "left", padding: "4rem 1rem" }}>
+    <main className="pad" data-element="begin.tally.page" style={{ textAlign: "left", padding: "4rem 1rem", maxWidth: "28rem", margin: "0 auto" }}>
       <h1 className="heading" data-element="begin.tally.heading" style={{ margin: "0 0 2rem" }}>
         How visitors answered
       </h1>
@@ -22,7 +22,7 @@ export default async function BeginTally() {
           No answers yet
         </p>
       ) : (
-        <div data-element="begin.tally.chart" style={{ maxWidth: "28rem" }}>
+        <div data-element="begin.tally.chart" style={{ width: "100%" }}>
           {rows.map((r) => (
             <div key={r.label} data-element="begin.tally.row" style={{ margin: "0 0 1.75rem" }}>
               <p className="label" style={{ margin: "0 0 0.5rem", color: "var(--era-ink)" }}>
@@ -30,7 +30,7 @@ export default async function BeginTally() {
               </p>
               <div
                 style={{
-                  width: `${(r.count / largest) * 100}%`,
+                  width: `${Math.round((r.count / largest) * 1000) / 10}%`,
                   height: "0.75rem",
                   background: "var(--era-accent)",
                 }}
@@ -42,7 +42,7 @@ export default async function BeginTally() {
       <p data-element="begin.tally.total" className="prose" style={{ margin: "2rem 0" }}>
         Total answers: {total}
       </p>
-      <section data-element="begin.tally.weight" style={{ maxWidth: "28rem", margin: "3rem 0 0" }}>
+      <section data-element="begin.tally.weight" style={{ width: "100%", margin: "3rem 0 0" }}>
         <h2 className="label" style={{ margin: "0 0 1.25rem", color: "var(--era-ink)" }}>
           Weight of answers
         </h2>
@@ -70,7 +70,7 @@ export default async function BeginTally() {
           Show weight
         </Link>
       </section>
-      <p data-element="begin.tally.result-link" style={{ margin: "0 0 1rem" }}>
+      <p data-element="begin.tally.result-link" style={{ margin: "2.5rem 0 1rem" }}>
         <Link href="/begin/tally/result">See the result</Link>
       </p>
       <p data-element="begin.tally.links" style={{ margin: 0 }}>
