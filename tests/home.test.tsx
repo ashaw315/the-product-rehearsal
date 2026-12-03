@@ -57,10 +57,7 @@ describe("the homepage at Sprint 0", () => {
   it("shows no dashboard: no metric tiles and no numbers beside the line", async () => {
     getSprintCount.mockResolvedValue(0);
     const html = await render();
-    // Sprint 0's content is everything above the plain reading. Later sprints
-    // add the Reach section below it (PM-6-3), which home-reach.test.tsx checks.
-    const sprintZero = html.slice(0, html.indexOf('data-element="home.plain"'));
-    expect(sprintZero).not.toMatch(/metric|velocity|engagement|north star/i);
+    expect(html).not.toMatch(/metric|velocity|engagement|north star/i);
   });
 
   it("still renders when the database can't be reached", async () => {
