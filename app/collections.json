@@ -16,6 +16,11 @@
       "label": "Yes or no: is the product still what it was on its first day",
       "choices": ["yes", "no"]
     },
+    "reach-choice": {
+      "kind": "choice",
+      "label": "The one choice on /reach/choose",
+      "choices": ["steady", "quick", "careful"]
+    },
     "reach-presses": {
       "kind": "count",
       "label": "Presses of Give reach on /reach",
