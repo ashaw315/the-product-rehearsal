@@ -52,6 +52,11 @@
         "/essence/sizes"
       ],
       "cap": 50
+    },
+    "era-sizes": {
+      "kind": "choice",
+      "label": "The design era a visitor sizes, as a count per era",
+      "choices": ["Foundation", "Refinement", "Scale", "Precision", "Keynote", "Ecosystem", "Editorial", "Signal", "Annual Review", "Velocity", "Depth", "Horizon", "Core"]
     }
   }
 }

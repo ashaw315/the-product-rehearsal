@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ChoiceVote from "@/app/components/ChoiceVote";
 import { RESTATEMENTS, wordChanges } from "@/app/components/brand-eras";
 import { readTally } from "@/app/components/read-tally";
@@ -67,6 +68,9 @@ export default async function BrandEras() {
           </div>
         ))}
       </section>
+      <p data-element="brand.eras.weight-link" style={{ margin: "2rem 0 0" }}>
+        <Link href="/brand/weight">Brand weight</Link>
+      </p>
       <section data-element="brand.eras.day-one" style={{ margin: "3rem 0 0" }}>
         <p className="prose" style={{ margin: "0 0 1rem" }}>
           Is this still the product it was on its first day?
