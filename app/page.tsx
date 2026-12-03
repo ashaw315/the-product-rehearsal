@@ -31,6 +31,21 @@ export default async function Home() {
               </Reversal>
             </div>
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
+              <Reversal sprint={6} department="Brand" rotate={-1.5} anchor="start" scale={0.95}>
+                <div data-element="home.scaffold.brand.update.sprint-6" style={{ maxWidth: "100%" }}>
+                  <div
+                    data-element="home.scaffold.brand.update.sprint-6.rule"
+                    aria-hidden="true"
+                    style={{ height: "4px", background: "var(--era-accent)", margin: "0 0 0.75rem" }}
+                  />
+                  <p className="prose" style={{ margin: 0, color: "var(--era-ink)" }}>
+                    The heading on the homepage loses its blue shadow. The blue block near the top becomes a thin rule above the
+                    heading. The foundation card returns to the standard card size and reads after the heading. The ink and reach
+                    values stay as they are.
+                  </p>
+                </div>
+              </Reversal>
+              <Deprecated era={era} sprint={6} />
               <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="start" scale={1}>
                 <div
                   data-element="home.scaffold.brand.update"
