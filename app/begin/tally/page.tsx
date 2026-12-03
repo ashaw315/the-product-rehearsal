@@ -40,6 +40,24 @@ export default async function BeginTally() {
               </p>
             </>
           )}
+          <section
+            id="weight-of-answers"
+            data-element="begin.tally.weight"
+            style={{ margin: "3rem 0 0", borderTop: "1px solid var(--era-ink)", paddingTop: "1.5rem" }}
+          >
+            <h2 className="label" style={{ margin: "0 0 1rem" }}>
+              Weight of answers
+            </h2>
+            <Bars rows={rows} label="Weight of each answer" />
+            <p style={{ margin: "1.25rem 0 0", display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
+              <a href="#weight-of-answers" data-action="main" style={{ color: "var(--era-accent)" }}>
+                Show weight
+              </a>
+              <Link href="/begin/tally/result" style={{ color: "var(--era-accent)" }}>
+                Running totals
+              </Link>
+            </p>
+          </section>
           <p style={{ margin: "2rem 0 0", display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
             <Link href="/begin" style={{ color: "var(--era-accent)" }}>
               Answer the question
