@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Press } from "../components/Press";
 import { readTally } from "../components/store-read";
 
@@ -17,6 +18,9 @@ export default async function Reach() {
           <Press collection="reach-presses" label="Give reach" initial={counts.total} />
         </div>
         <p style={{ margin: 0 }}>This count is the total reach given so far</p>
+        <p style={{ margin: 0 }}>
+          <Link href="/reach/choose">Choose one reach</Link>
+        </p>
       </section>
     </main>
   );

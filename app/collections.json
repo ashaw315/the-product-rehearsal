@@ -4,6 +4,7 @@
     "begin-choices": { "kind": "choice", "choices": ["look around", "read the record", "build something"] },
     "begin-answers": { "kind": "choice", "choices": ["look around", "read the record", "build something"] },
     "reach-presses": { "kind": "count", "cap": 20000 },
-    "day-one-answers": { "kind": "choice", "choices": ["yes", "no"] }
+    "day-one-answers": { "kind": "choice", "choices": ["yes", "no"] },
+    "reach-choose": { "kind": "choice", "choices": ["the homepage", "the record", "the flow"] }
   }
 }
