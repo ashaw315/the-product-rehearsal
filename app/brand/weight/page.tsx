@@ -40,7 +40,7 @@ export default async function BrandWeight() {
               key={c.name}
               data-element="brand.weight.card"
               data-era={c.name}
-              style={{ border: "1px solid var(--era-ink)", padding: "0.6rem 0.9rem", width: `${((c.n / largest) * 100).toFixed(1)}%` }}
+              style={{ border: "1px solid var(--era-ink)", padding: "0.6rem 0.9rem", width: "100%" }}
             >
               <span>{c.name}</span> <span className="mono">{c.n} sprints</span>
             </li>

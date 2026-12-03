@@ -26,11 +26,13 @@ describe("PM-8-16: the brand weight page", () => {
     expect(cards).toHaveLength(13);
   });
 
-  it("sets each card's width in proportion to its sprints, the largest at 100 percent", async () => {
+  it("sets each era label box to the full column width, so the labels stack without overlapping", async () => {
     const html = renderToStaticMarkup(await Weight());
-    expect(html).toMatch(/width:100\.0%/);
-    const zeroCards = html.match(/width:0\.0%/g) ?? [];
-    expect(zeroCards.length).toBeGreaterThan(0);
+    const cardStyles = html.match(/data-element="brand.weight.card"[^>]*style="[^"]*"/g) ?? [];
+    expect(cardStyles).toHaveLength(13);
+    for (const style of cardStyles) {
+      expect(style).toMatch(/width:100%/);
+    }
   });
 
   it("offers the Size this era action, a single pick", async () => {
