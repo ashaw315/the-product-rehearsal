@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { tally } from "@/lib/store";
 import { Frame } from "@/app/components/Frame";
 import { ChoicePress } from "@/app/components/Press";
@@ -23,6 +24,11 @@ export default async function ReachChoose() {
         options={CHOICES.map((key) => ({ key, label: label(key) }))}
         initial={initial}
       />
+      <p style={{ marginTop: "2rem" }}>
+        <Link href="/reach/first" data-element="reach.choose.first-link" style={{ color: "var(--era-accent)" }}>
+          Where did your eye land first?
+        </Link>
+      </p>
     </Frame>
   );
 }

@@ -14,12 +14,15 @@ export function ChoicePress({
   question,
   options,
   initial,
+  after,
 }: {
   element: string;
   collection: string;
   question: string;
   options: Option[];
   initial: Record<string, number>;
+  // A page to go to once the choice is counted.
+  after?: string;
 }) {
   const [counts, setCounts] = useState<Record<string, number>>(initial);
   const [picked, setPicked] = useState<string | null>(null);
@@ -31,6 +34,7 @@ export function ChoicePress({
       const tally = await send(collection, { choice: key });
       if (tally.choices) setCounts(tally.choices);
       setPicked(key);
+      if (after) window.location.assign(after);
     } catch (error) {
       setFailed((error as Error).message);
     }
