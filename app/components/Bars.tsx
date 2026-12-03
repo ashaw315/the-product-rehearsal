@@ -9,10 +9,19 @@ export function barPercent(value: number, max: number): number {
   return Math.round((value / max) * 100);
 }
 
-export function Bars({ element, rows, unit = "" }: { element: string; rows: Bar[]; unit?: string }) {
+export function Bars({ element, rows, unit = "", tilt = 0 }: { element: string; rows: Bar[]; unit?: string; tilt?: number }) {
   const max = Math.max(0, ...rows.map((r) => r.value));
   return (
-    <ol data-element={element} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+    <ol
+      data-element={element}
+      style={{
+        listStyle: "none",
+        padding: 0,
+        margin: 0,
+        transform: tilt ? `rotate(${tilt}deg)` : undefined,
+        transformOrigin: "left top",
+      }}
+    >
       {rows.map((r, i) => {
         const pct = barPercent(r.value, max);
         return (

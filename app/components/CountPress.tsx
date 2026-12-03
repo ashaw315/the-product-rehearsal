@@ -11,12 +11,15 @@ export function CountPress({
   label,
   initial,
   large = false,
+  choice,
 }: {
   element: string;
   collection: string;
   label: string;
   initial: number;
   large?: boolean;
+  // When set, the press counts this one choice of a choice collection.
+  choice?: string;
 }) {
   const [total, setTotal] = useState(initial);
   const [failed, setFailed] = useState<string | null>(null);
@@ -24,8 +27,8 @@ export function CountPress({
   async function press() {
     setFailed(null);
     try {
-      const tally = await send(collection, {});
-      setTotal(tally.total);
+      const tally = await send(collection, choice ? { choice } : {});
+      setTotal(choice ? tally.choices?.[choice] ?? 0 : tally.total);
     } catch (error) {
       setFailed((error as Error).message);
     }

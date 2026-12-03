@@ -20,6 +20,11 @@ export default async function Reach() {
           Choose the one thing you came for
         </Link>
       </p>
+      <p style={{ marginTop: "1rem" }}>
+        <Link href="/reach/sizes" data-element="reach.sizes-link">
+          See reach by page
+        </Link>
+      </p>
     </Frame>
   );
 }

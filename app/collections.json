@@ -20,6 +20,11 @@
     "stripe-check": {
       "kind": "choice",
       "choices": ["striped bar", "solid patch", "hatched band", "hairline rule"]
+    },
+    "reach-visits": {
+      "kind": "choice",
+      "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/sizes"],
+      "cap": 50
     }
   }
 }
