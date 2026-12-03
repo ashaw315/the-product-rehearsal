@@ -26,6 +26,12 @@
       "label": "The one choice on /reach/choose",
       "choices": ["steady", "quick", "careful"]
     },
+    "reach-visits": {
+      "kind": "choice",
+      "label": "Visits to each product page, counted on /reach/sizes",
+      "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/first", "/reach/thanks", "/reach/quiet", "/reach/sizes", "/brand/eras", "/brand/weight", "/brand/colors", "/brand/colors/check", "/brand/order", "/brand/shadow", "/essence/ink", "/essence/sizes", "/essence/sizes/steps", "/essence/busy"],
+      "cap": 50
+    },
     "reach-presses": {
       "kind": "count",
       "label": "Presses of Give reach on /reach",
