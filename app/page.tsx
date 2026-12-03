@@ -132,6 +132,31 @@ export default async function Home() {
           </div>
         </div>
         {await ReachSection()}
+        <section
+          data-element="home.brand-eras"
+          id="where-the-brand-has-been"
+          style={{ marginTop: "3rem", maxWidth: "100%", borderTop: "1px solid var(--era-ink)", paddingTop: "1rem" }}
+        >
+          <h2
+            className="heading"
+            style={{
+              fontSize: "clamp(1.4rem, 3vw, 2rem)",
+              margin: "0 0 0.75rem",
+              color: "var(--era-ink)",
+              display: "inline-block",
+              transform: "rotate(-1deg)",
+              transformOrigin: "left center",
+            }}
+          >
+            Where the brand has been
+          </h2>
+          <p className="prose" style={{ margin: "0 0 1rem" }}>
+            The eras page sets the brand restatements side by side, oldest first, and asks whether the product is still the one it was on its first day.
+          </p>
+          <Link href="/brand/eras" data-action="main" style={{ color: "var(--era-accent)" }}>
+            Brand eras
+          </Link>
+        </section>
       </Scene>
     </main>
   );
