@@ -11,6 +11,11 @@
       "label": "Answers to the one question on /begin, read by the tally page",
       "choices": ["look around", "read the record", "build something"]
     },
+    "colors-stripe-check": {
+      "kind": "choice",
+      "label": "The stripe chosen on /brand/colors/check",
+      "choices": ["stripe-1", "stripe-2", "stripe-3", "stripe-4"]
+    },
     "day-one-answers": {
       "kind": "choice",
       "label": "Yes or no: is the product still what it was on its first day",

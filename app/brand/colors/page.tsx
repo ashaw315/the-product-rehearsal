@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Scene } from "@/design";
 import { getSprintCount } from "@/lib/product-metrics";
 import { CopySwatch } from "@/app/components/CopySwatch";
@@ -50,6 +51,11 @@ export default async function BrandColors() {
               what an update has replaced.
             </p>
           </section>
+          <p style={{ margin: "3rem 0 0" }}>
+            <Link href="/brand/colors/check" data-element="brand.colors.check-link" style={{ color: "var(--era-accent)" }}>
+              Match the stripes
+            </Link>
+          </p>
         </section>
       </Scene>
     </main>
