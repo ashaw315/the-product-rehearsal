@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Choose } from "../../components/Choose";
 import { readTally } from "../../components/store-read";
 import { BRAND_ERAS, diffWords } from "../../components/eras";
@@ -14,6 +15,9 @@ export default async function BrandEras() {
         <h1 className="heading" style={{ margin: 0 }}>
           Brand eras
         </h1>
+        <p style={{ margin: 0 }}>
+          <Link href="/brand/weight">Weight of the eras</Link>
+        </p>
         <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "1.5rem" }}>
           {BRAND_ERAS.map((era) => (
             <li key={era.name} data-element={`brand.eras.${era.name.toLowerCase().replace(/\s+/g, "-")}`}>
