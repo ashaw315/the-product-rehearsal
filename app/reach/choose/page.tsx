@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ChoiceForm from "@/app/components/ChoiceForm";
 
 // The reach choice: the visitor picks one of three fixed choices, and the count
@@ -20,6 +21,9 @@ export default function ReachChoose() {
           ]}
         />
       </div>
+      <p data-element="reach.choose.first-link" style={{ margin: "2rem 0 0" }}>
+        <Link href="/reach/first">Where did you look first?</Link>
+      </p>
     </main>
   );
 }

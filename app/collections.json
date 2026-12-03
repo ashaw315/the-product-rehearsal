@@ -32,6 +32,11 @@
       "label": "The stripe a visitor chooses as the page ground, as a count per stripe",
       "choices": ["ground", "second", "accent", "ink"]
     },
+    "first-look": {
+      "kind": "choice",
+      "label": "The section a visitor looked at first, as a count per section",
+      "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"]
+    },
     "page-visits": {
       "kind": "choice",
       "label": "Visits to each product page, as a count per page",
