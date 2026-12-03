@@ -26,7 +26,9 @@ describe("PM-8-9: the colour and stripe key", () => {
   });
 
   it("gives every swatch one main action, Copy", async () => {
-    const html = renderToStaticMarkup(await BrandColors());
+    const full = renderToStaticMarkup(await BrandColors());
+    // Only the palette's swatches are counted here; later sections add their own actions.
+    const html = full.slice(0, full.indexOf('data-element="brand.colors.stripe"'));
     expect(html.match(/data-action="main"/g)).toHaveLength(5);
     expect(html).toContain(">Copy<");
   });
