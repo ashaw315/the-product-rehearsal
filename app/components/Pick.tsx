@@ -12,11 +12,14 @@ export function Pick({
   options,
   initial,
   label = "Choose",
+  after,
 }: {
   collection: string;
   options: Option[];
   initial: Record<string, number>;
   label?: string;
+  // Where the visitor goes once the choice is recorded, if anywhere.
+  after?: string;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>(initial);
@@ -28,6 +31,7 @@ export function Pick({
       const tally = await send(collection, { choice: selected });
       setCounts(tally.choices ?? {});
       setError(null);
+      if (after) window.location.assign(after);
     } catch (caught) {
       setError((caught as Error).message);
     }
