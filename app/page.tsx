@@ -26,7 +26,7 @@ export default async function Home() {
         <Reveal>
           <div data-element="home.scaffold">
             <div data-element="home.scaffold.update">
-              <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
+              <Reversal sprint={1} department="Essence">
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
             </div>
@@ -35,7 +35,7 @@ export default async function Home() {
                 data-element="home.scaffold.brand.update-slot"
                 style={{ width: "66%", marginLeft: "auto", maxWidth: "100%" }}
               >
-                <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="start" scale={0.9}>
+                <Reversal sprint={5} department="Growth">
                   <div
                     data-element="home.scaffold.brand.update"
                     style={{
@@ -55,7 +55,7 @@ export default async function Home() {
                 </Reversal>
               </div>
               <Deprecated era={era} sprint={5} />
-              <Reversal sprint={4} department="Essence" rotate={0} anchor="start" scale={1}>
+              <Reversal sprint={4} department="Essence">
                 <div
                   data-element="home.scaffold.brand.card"
                   style={{
@@ -74,7 +74,7 @@ export default async function Home() {
                 </div>
               </Reversal>
               <div data-element="home.scaffold.brand.clear" style={{ marginTop: "2.5rem", maxWidth: "100%" }}>
-                <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
+                <Reversal sprint={3} department="Brand">
                   <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
                     <p className="prose" style={{ margin: 0 }}>
                       The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
@@ -88,7 +88,7 @@ export default async function Home() {
               <Deprecated era={era} sprint={4} />
             </div>
             <div data-element="home.scaffold.growth">
-              <Reversal sprint={2} department="Growth" rotate={-1.5} anchor="start" scale={1.05}>
+              <Reversal sprint={2} department="Growth">
                 <p className="label" style={{ color: "var(--era-accent)", margin: "0 0 0.5rem" }}>
                   Updated in Sprint 2 by Growth
                 </p>
