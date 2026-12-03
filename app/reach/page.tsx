@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { tally } from "@/lib/store";
 import { Frame } from "@/app/components/Frame";
 import { CountPress } from "@/app/components/CountPress";
@@ -13,6 +14,11 @@ export default async function Reach() {
       <CountPress element="reach.give" collection="reach-presses" label="Give reach" initial={total} large />
       <p className="prose" data-element="reach.note" style={{ marginTop: "1.5rem" }}>
         This count is the total reach given so far.
+      </p>
+      <p style={{ marginTop: "2rem" }}>
+        <Link href="/reach/choose" data-element="reach.choose-link">
+          Choose the one thing you came for
+        </Link>
       </p>
     </Frame>
   );

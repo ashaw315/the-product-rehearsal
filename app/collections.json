@@ -12,6 +12,10 @@
     "day-one-answers": {
       "kind": "choice",
       "choices": ["yes", "no"]
+    },
+    "reach-choice": {
+      "kind": "choice",
+      "choices": ["read the record", "try the flow", "look at the roadmap"]
     }
   }
 }
