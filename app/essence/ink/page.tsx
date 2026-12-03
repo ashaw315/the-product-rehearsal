@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllMetrics } from "@/lib/product-metrics";
 import { Frame } from "@/app/components/Frame";
 import { rule } from "@/app/components/styles";
+import { Bars } from "@/app/components/Bars";
 import { HOME_ELEMENTS } from "./ledger";
 
 export const dynamic = "force-dynamic";
@@ -58,6 +59,24 @@ export default async function EssenceInk() {
           ))}
         </tbody>
       </table>
+      <section id="ink-weight" data-element="essence.ink.weight" style={{ marginTop: "3rem" }}>
+        <h2 className="heading" style={{ margin: "0 0 1rem", color: "var(--era-ink)", fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)" }}>
+          Ink weight
+        </h2>
+        <div style={{ maxWidth: "70%", marginBottom: "1.5rem" }}>
+          <Bars
+            element="essence.ink.weight.rows"
+            rows={[...HOME_ELEMENTS]
+              .sort((a, b) => b.ink - a.ink)
+              .map((e) => ({ key: e.element, label: e.label, value: Math.round(e.ink * 1000) }))}
+          />
+        </div>
+        <p>
+          <a href="#ink-weight" data-action="main" data-element="essence.ink.weight.read" style={{ color: "var(--era-accent)" }}>
+            Read ink weight
+          </a>
+        </p>
+      </section>
       <p style={{ marginTop: "2rem" }}>
         <Link href="/essence/sizes" data-element="essence.ink.sizes-link">
           Type and weight
