@@ -24,6 +24,11 @@ export default async function Reach() {
         <p style={{ margin: 0 }}>
           <Link href="/reach/sizes">Visits by page</Link>
         </p>
+        <section data-element="reach.counts-link" style={{ display: "grid", gap: "0.5rem" }}>
+          <p style={{ margin: 0 }}>
+            <Link href="/reach/counts">Visitors served, counted</Link>
+          </p>
+        </section>
       </section>
     </main>
   );
