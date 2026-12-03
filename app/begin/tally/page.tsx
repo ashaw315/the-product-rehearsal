@@ -55,12 +55,9 @@ export default async function BeginTally() {
                   </li>
                 ))}
               </ol>
-              <div>
+              <div style={{ display: "grid", justifyItems: "start" }}>
                 <Press collection="tally-weight-views" label="Show weight" initial={views.total} />
               </div>
-              <p style={{ margin: 0 }}>
-                <Link href="/begin/tally/result">See the running totals</Link>
-              </p>
             </section>
           </>
         )}
