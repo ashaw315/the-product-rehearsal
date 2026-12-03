@@ -26,6 +26,11 @@
       "label": "The one reach choice a visitor picks, as a count per choice",
       "choices": ["visit", "read", "build"],
       "cap": 5000
+    },
+    "stripe-checks": {
+      "kind": "choice",
+      "label": "The stripe a visitor chooses as the page ground, as a count per stripe",
+      "choices": ["ground", "second", "accent", "ink"]
     }
   }
 }

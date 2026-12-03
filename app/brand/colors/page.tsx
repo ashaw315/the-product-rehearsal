@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { eraForSprint } from "@/design";
 import { getSprintCount } from "@/lib/product-metrics";
 import CopyValue from "@/app/components/CopyValue";
@@ -52,6 +53,9 @@ export default async function BrandColors() {
           </li>
         ))}
       </ul>
+      <p data-element="brand.colors.check-link" style={{ margin: "2rem 0 0" }}>
+        <Link href="/brand/colors/check">Match a stripe</Link>
+      </p>
       <section data-element="brand.colors.stripes" style={{ margin: "3rem 0 0", maxWidth: "36rem" }}>
         <p className="label" style={{ margin: "0 0 0.75rem", color: "var(--era-ink)" }}>
           Stripe key
