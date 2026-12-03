@@ -5,6 +5,11 @@
       "kind": "choice",
       "label": "What brought the visitor to /begin",
       "choices": ["look around", "read the record", "build something"]
+    },
+    "begin-answers": {
+      "kind": "choice",
+      "label": "Answers to the one question on /begin, read by the tally page",
+      "choices": ["look around", "read the record", "build something"]
     }
   }
 }
