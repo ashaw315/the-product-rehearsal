@@ -31,3 +31,13 @@ const TOTAL = HOME_ELEMENTS.reduce((sum, e) => sum + e.weight, 0);
 export function inkValue(e: HomeElement): number {
   return Math.round((e.weight / TOTAL) * 1000) / 1000;
 }
+
+/** The type sizes and font weights in use, each with the number of elements that use it. */
+export function typeUsage(): { sizes: { value: number; count: number }[]; weights: { value: number; count: number }[] } {
+  const tally = (pick: (e: HomeElement) => number) => {
+    const counts = new Map<number, number>();
+    for (const e of HOME_ELEMENTS) counts.set(pick(e), (counts.get(pick(e)) ?? 0) + 1);
+    return [...counts.entries()].map(([value, count]) => ({ value, count })).sort((a, b) => a.value - b.value);
+  };
+  return { sizes: tally((e) => e.size), weights: tally((e) => e.fontWeight) };
+}
