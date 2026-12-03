@@ -65,6 +65,9 @@ export default async function InkLedger() {
           Back to the homepage
         </Link>
       </p>
+      <p data-element="essence.ink.sizes-link" style={{ margin: "1rem 0 0" }}>
+        <Link href="/essence/sizes">Type sizes and weights</Link>
+      </p>
     </main>
   );
 }
