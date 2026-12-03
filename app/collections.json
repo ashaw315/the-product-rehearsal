@@ -20,6 +20,11 @@
     "busy-scale": { "kind": "choice", "choices": ["1", "2", "3", "4", "5"] },
     "quiet-choice": { "kind": "choice", "choices": ["keep reading", "go back"] },
     "size-step-check": { "kind": "choice", "choices": ["yes", "no"] },
+    "essence-pick": {
+      "kind": "choice",
+      "cap": 9999,
+      "choices": ["read the record", "try the flow", "see what changed", "look at the roadmap"]
+    },
     "first-look": { "kind": "choice", "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"] },
     "era-size": {
       "kind": "choice",

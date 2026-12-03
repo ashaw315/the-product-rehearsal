@@ -18,7 +18,8 @@ export function Pick({
   options: Option[];
   initial: Record<string, number>;
   label?: string;
-  // Where the visitor goes once the choice is recorded, if anywhere.
+  // Where the visitor goes once the choice is recorded, if anywhere. The chosen
+  // key is passed on as the choice query parameter.
   after?: string;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -31,7 +32,10 @@ export function Pick({
       const tally = await send(collection, { choice: selected });
       setCounts(tally.choices ?? {});
       setError(null);
-      if (after) window.location.assign(after);
+      if (after) {
+        const sep = after.includes("?") ? "&" : "?";
+        window.location.assign(`${after}${sep}choice=${encodeURIComponent(selected)}`);
+      }
     } catch (caught) {
       setError((caught as Error).message);
     }
