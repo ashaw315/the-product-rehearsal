@@ -42,6 +42,9 @@ export default async function BeginTally() {
       <p data-element="begin.tally.total" className="prose" style={{ margin: "2rem 0" }}>
         Total answers: {total}
       </p>
+      <p data-element="begin.tally.result-link" style={{ margin: "0 0 1rem" }}>
+        <Link href="/begin/tally/result">See the result</Link>
+      </p>
       <p data-element="begin.tally.links" style={{ margin: 0 }}>
         <Link href="/begin" data-element="begin.tally.back">
           Begin
