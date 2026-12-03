@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
+import { buttonStyle } from "./components/ui";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -104,6 +106,14 @@ export default async function Home() {
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
           </div>
+          <section data-element="home.reading" className="prose" style={{ margin: "2.5rem 0 0" }}>
+            <p style={{ margin: "0 0 0.5rem" }}>This page is the product&apos;s record, built in public.</p>
+            <p style={{ margin: "0 0 0.5rem" }}>Each sprint adds to it, and nothing on it is removed.</p>
+            <p style={{ margin: "0 0 1.25rem" }}>Press Begin to answer one question and read the record.</p>
+            <Link data-element="home.reading.begin" data-action="main" href="/begin" style={buttonStyle}>
+              Begin
+            </Link>
+          </section>
         </Reveal>
       </Scene>
     </main>
