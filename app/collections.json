@@ -17,6 +17,11 @@
       "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"],
       "cap": 4
     },
+    "brand-order-first": {
+      "kind": "choice",
+      "label": "Which homepage element a visitor read first, asked on /brand/order",
+      "choices": ["heading", "box", "foundation card"]
+    },
     "brand-era-size": {
       "kind": "choice",
       "label": "The era chosen with Size this era on /brand/weight",
