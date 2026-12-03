@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { send } from "@/lib/store-client";
+import { buttonStyle } from "./ui";
+import type { Option } from "./Choose";
+
+// A single choice: the visitor selects one option, then presses Choose. With
+// no selection, Choose changes nothing and records nothing.
+export function Pick({
+  collection,
+  options,
+  initial,
+  label = "Choose",
+}: {
+  collection: string;
+  options: Option[];
+  initial: Record<string, number>;
+  label?: string;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [counts, setCounts] = useState<Record<string, number>>(initial);
+  const [error, setError] = useState<string | null>(null);
+
+  async function choose() {
+    if (!selected) return;
+    try {
+      const tally = await send(collection, { choice: selected });
+      setCounts(tally.choices ?? {});
+      setError(null);
+    } catch (caught) {
+      setError((caught as Error).message);
+    }
+  }
+
+  return (
+    <div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem", alignItems: "flex-start" }}>
+        {options.map((o) => (
+          <button
+            key={o.key}
+            type="button"
+            aria-pressed={selected === o.key}
+            onClick={() => setSelected(o.key)}
+            style={{
+              ...buttonStyle,
+              background: selected === o.key ? "var(--era-accent)" : "var(--era-ground)",
+              color: selected === o.key ? "var(--era-ground)" : "var(--era-ink)",
+            }}
+          >
+            {o.label} <span className="mono">{counts[o.key] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+      <button type="button" data-action="main" onClick={choose} style={{ ...buttonStyle, marginTop: "1.75rem" }}>
+        {label}
+      </button>
+      {error ? <p className="label" role="alert">{error}</p> : null}
+    </div>
+  );
+}
