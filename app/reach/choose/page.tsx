@@ -25,6 +25,11 @@ export default async function ReachChoose() {
         initial={initial}
       />
       <p style={{ marginTop: "2rem" }}>
+        <Link href="/reach/quiet" data-element="reach.choose.quiet-link" style={{ color: "var(--era-accent)" }}>
+          Read the plain reading in one column
+        </Link>
+      </p>
+      <p style={{ marginTop: "1rem" }}>
         <Link href="/reach/first" data-element="reach.choose.first-link" style={{ color: "var(--era-accent)" }}>
           Where did your eye land first?
         </Link>

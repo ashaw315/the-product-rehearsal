@@ -42,6 +42,14 @@
       "kind": "choice",
       "choices": ["1", "2", "3", "4", "5"]
     },
+    "quiet-choice": {
+      "kind": "choice",
+      "choices": ["keep reading", "go back"]
+    },
+    "size-step-check": {
+      "kind": "choice",
+      "choices": ["yes", "no"]
+    },
     "reach-visits": {
       "kind": "choice",
       "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/sizes"],
