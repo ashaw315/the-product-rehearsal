@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
+import { button } from "@/app/components/styles";
 
 export const dynamic = "force-dynamic";
 
@@ -98,6 +100,36 @@ export default async function Home() {
             <Deprecated era={era} sprint={1} />
           </div>
         </Reveal>
+        <div data-element="home.begin" style={{ marginTop: "3rem", maxWidth: "100%" }}>
+          <div
+            data-element="home.begin.box"
+            style={{
+              padding: "1.25rem 1.5rem",
+              background: "var(--era-second)",
+              color: "var(--era-ink)",
+              borderRadius: "var(--era-radius)",
+              maxWidth: "100%",
+            }}
+          >
+            <p className="heading" style={{ margin: "0 0 1rem" }}>
+              What brings you here?
+            </p>
+            <Link href="/begin" data-action="main" style={button}>
+              Begin
+            </Link>
+          </div>
+          <div data-element="home.begin.reading" style={{ marginTop: "1rem", maxWidth: "64ch" }}>
+            <p className="prose" data-element="home.begin.reading.line">
+              The box opens one question: what brought you here today.
+            </p>
+            <p className="prose" data-element="home.begin.reading.line">
+              Press Begin to answer it with one of three choices.
+            </p>
+            <p className="prose" data-element="home.begin.reading.line">
+              Each choice is counted as a total, and nothing you type is kept.
+            </p>
+          </div>
+        </div>
       </Scene>
     </main>
   );
