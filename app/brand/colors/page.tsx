@@ -30,7 +30,12 @@ export default async function BrandColors() {
       <h1 className="heading" data-element="brand.colors.heading" style={{ margin: "0 0 2.5rem" }}>
         Colour key
       </h1>
-      <ul data-element="brand.colors.list" style={{ listStyle: "none", margin: 0, padding: 0, maxWidth: "36rem" }}>
+      <div
+        data-element="brand.colors.columns"
+        style={{ display: "grid", gridTemplateColumns: "minmax(0, 36rem) minmax(0, 1fr)", gap: "3rem", alignItems: "start" }}
+      >
+      <div data-element="brand.colors.key-column">
+      <ul data-element="brand.colors.list"style={{ listStyle: "none", margin: 0, padding: 0, maxWidth: "36rem" }}>
         {tokens.map(([name, value]) => (
           <li
             key={name}
@@ -73,7 +78,11 @@ export default async function BrandColors() {
           Stripe: ground and second bands, 10 pixels each, at 45 degrees. It marks deprecated work.
         </p>
       </section>
-      <ColorWeight palette={palette} />
+      </div>
+      <div data-element="brand.colors.weight-column">
+        <ColorWeight palette={palette} />
+      </div>
+      </div>
     </main>
   );
 }

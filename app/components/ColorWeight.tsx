@@ -51,7 +51,7 @@ export default function ColorWeight({ palette }: { palette: Palette }) {
     <section
       data-element="brand.colors.weight"
       id="weight-of-color"
-      style={{ margin: "3rem 0 0", maxWidth: "36rem", transform: "rotate(-0.4deg)", transformOrigin: "left top" }}
+      style={{ margin: "0", maxWidth: "36rem", transform: "rotate(-0.4deg)", transformOrigin: "left top" }}
     >
       <h2 className="label" style={{ margin: "0 0 1.25rem", color: "var(--era-ink)" }}>
         Weight of color
