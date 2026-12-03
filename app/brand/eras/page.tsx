@@ -18,6 +18,11 @@ export default async function BrandEras() {
         <p style={{ margin: 0 }}>
           <Link href="/brand/weight">Weight of the eras</Link>
         </p>
+        <section data-element="brand.eras.count-link" style={{ display: "grid", gap: "0.5rem" }}>
+          <p style={{ margin: 0 }}>
+            <Link href="/brand/era-count">Sprints by era</Link>
+          </p>
+        </section>
         <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "1.5rem" }}>
           {BRAND_ERAS.map((era) => (
             <li key={era.name} data-element={`brand.eras.${era.name.toLowerCase().replace(/\s+/g, "-")}`}>
