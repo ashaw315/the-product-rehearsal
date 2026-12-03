@@ -158,6 +158,9 @@ export default async function Home() {
               Brand eras
             </Link>
           </section>
+          <footer data-element="home.footer" style={{ margin: "4rem 0 0", display: "flex", gap: "2rem" }}>
+            <Link href="/essence/ink">Ink and sizes</Link>
+          </footer>
         </Reveal>
       </Scene>
     </main>
