@@ -21,6 +21,11 @@
     "quiet-choice": { "kind": "choice", "choices": ["keep reading", "go back"] },
     "size-step-check": { "kind": "choice", "choices": ["yes", "no"] },
     "essence-lost": { "kind": "count", "cap": 9999 },
+    "reach-picks": {
+      "kind": "choice",
+      "cap": 20,
+      "choices": ["more readers", "more builders", "more visitors", "more trust"]
+    },
     "essence-size": { "kind": "choice", "choices": ["size 1", "size 2", "size 3"] },
     "essence-pick": {
       "kind": "choice",
