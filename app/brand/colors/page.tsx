@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { eraForSprint } from "@/design";
 import { Frame } from "@/app/components/Frame";
@@ -103,6 +104,11 @@ export default async function BrandColors() {
           ))}
         </ol>
       </section>
+      <p style={{ marginTop: "2rem" }}>
+        <Link href="/brand/colors/check" data-element="brand.colors.check-link" style={{ color: "var(--era-accent)" }}>
+          Match the stripes to their meaning
+        </Link>
+      </p>
     </Frame>
   );
 }

@@ -16,6 +16,10 @@
     "reach-choice": {
       "kind": "choice",
       "choices": ["read the record", "try the flow", "look at the roadmap"]
+    },
+    "stripe-check": {
+      "kind": "choice",
+      "choices": ["striped bar", "solid patch", "hatched band", "hairline rule"]
     }
   }
 }
