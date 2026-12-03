@@ -1,6 +1,6 @@
 import { Choose } from "../../components/Choose";
 import { readTally } from "../../components/store-read";
-import { BRAND_ERAS } from "../../components/eras";
+import { BRAND_ERAS, diffWords } from "../../components/eras";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +24,30 @@ export default async function BrandEras() {
             </li>
           ))}
         </ol>
+      </section>
+      <section data-element="brand.eras.changes" style={{ display: "grid", gap: "1.5rem", maxWidth: "48rem", marginTop: "3rem" }}>
+        <h2 className="heading" style={{ margin: 0, fontSize: "1.4rem" }}>
+          What changed between eras
+        </h2>
+        {BRAND_ERAS.slice(1).map((era, i) => {
+          const before = BRAND_ERAS[i];
+          const diff = diffWords(before.statement, era.statement);
+          return (
+            <dl
+              key={era.name}
+              data-element={`brand.eras.change.${i + 1}`}
+              style={{ display: "grid", gridTemplateColumns: "max-content 1fr", gap: "0.5rem 2rem", margin: 0 }}
+            >
+              <dt style={{ gridColumn: "1 / -1" }}>
+                {era.name} compared with {before.name}
+              </dt>
+              <dt className="label">Added</dt>
+              <dd style={{ margin: 0 }}>{diff.added.join(", ") || "none"}</dd>
+              <dt className="label">Removed</dt>
+              <dd style={{ margin: 0 }}>{diff.removed.join(", ") || "none"}</dd>
+            </dl>
+          );
+        })}
       </section>
       <section data-element="brand.eras.vote" style={{ display: "grid", gap: "1.5rem", maxWidth: "40rem", marginTop: "3rem" }}>
         <h2 className="heading" style={{ margin: 0, fontSize: "1.4rem" }}>

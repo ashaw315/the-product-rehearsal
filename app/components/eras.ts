@@ -19,6 +19,21 @@ export const ERA_NAMES: string[] = [
   "Slate Varden",
 ];
 
+// The words in `to` that are not in `from`, and the words in `from` that are not
+// in `to`. Each word is listed once, in the order it first appears. Words are
+// compared without regard to case or punctuation.
+export function diffWords(from: string, to: string): { added: string[]; removed: string[] } {
+  const a = wordsOf(from);
+  const b = wordsOf(to);
+  const inA = new Set(a);
+  const inB = new Set(b);
+  const unique = (words: string[]) => [...new Set(words)];
+  return {
+    added: unique(b.filter((w) => !inA.has(w))),
+    removed: unique(a.filter((w) => !inB.has(w))),
+  };
+}
+
 // The words of a statement, lower-cased, with punctuation removed.
 export function wordsOf(text: string): string[] {
   return text
