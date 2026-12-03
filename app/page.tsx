@@ -67,16 +67,18 @@ export default async function Home() {
                 </div>
               </Reversal>
               <Deprecated era={era} sprint={6} />
-              <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="start" scale={1}>
+              <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="end" scale={0.9}>
                 <div
                   data-element="home.scaffold.brand.update"
                   style={{
                     padding: "1.25rem 1.5rem",
                     background: "var(--era-accent)",
-                    color: "var(--era-ink)",
+                    color: "var(--era-ground)",
                     border: "1px solid var(--era-ink)",
                     borderRadius: "0",
-                    maxWidth: "100%",
+                    marginLeft: "auto",
+                    marginTop: "2.5rem",
+                    maxWidth: "26rem",
                     overflowWrap: "anywhere",
                   }}
                 >
