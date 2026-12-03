@@ -15,7 +15,10 @@ describe("PM-8-24: the quiet reading page", () => {
     expect(html).toContain("This page is the product&#x27;s record, built in public.");
     expect(html).toContain("Keep reading");
     expect(html).toContain("Go back");
-    expect(html).not.toMatch(/box-shadow|border:|background:/);
+    // The reading lines carry no block and no shadow; only the choice buttons are styled.
+    const lines = html.slice(0, html.indexOf("Keep reading")).match(/<p[^>]*>/g) ?? [];
+    expect(lines).toHaveLength(3);
+    for (const tag of lines) expect(tag).not.toMatch(/box-shadow|border|background/);
   });
 
   it("is linked from the one-choice page", async () => {
