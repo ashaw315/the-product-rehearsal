@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { tally } from "@/lib/store";
 import { Frame } from "@/app/components/Frame";
 import { ChoicePress } from "@/app/components/Press";
@@ -72,6 +73,11 @@ export default async function BrandEras() {
         ]}
         initial={initial}
       />
+      <p style={{ marginTop: "2rem" }}>
+        <Link href="/brand/weight" data-element="brand.eras.weight-link" style={{ color: "var(--era-accent)" }}>
+          See the brand by sprints held
+        </Link>
+      </p>
     </Frame>
   );
 }
