@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Scene } from "@/design";
 import { tally, type Tally } from "@/lib/store";
 import { PressChoices } from "@/app/components/PressChoices";
-import { BRAND_ERAS, DAY_ONE_QUESTION } from "@/app/brand/eras-data";
+import { BRAND_ERAS, DAY_ONE_QUESTION, KEPT_ERAS } from "@/app/brand/eras-data";
 import { wordChanges } from "@/app/brand/eras-diff";
 
 export const dynamic = "force-dynamic";
@@ -77,6 +77,26 @@ export default async function BrandEras() {
                   </li>
                 );
               })}
+            </ol>
+          </section>
+          <section data-element="brand.eras.kept" style={{ margin: "3rem 0 0", borderTop: "1px solid var(--era-ink)", paddingTop: "1.5rem" }}>
+            <h2 className="label" style={{ margin: "0 0 1rem" }}>
+              Eras kept on the page
+            </h2>
+            <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {KEPT_ERAS.map((era, i) => (
+                <li
+                  key={era.name}
+                  data-element={`brand.eras.kept.${era.name.toLowerCase().replace(/ /g, "-")}`}
+                  style={{ display: "grid", gridTemplateColumns: "2.5rem 1fr auto", gap: "0.75rem", padding: "0.85rem 0", borderTop: "1px solid var(--era-ink)" }}
+                >
+                  <span aria-hidden="true" style={{ color: "var(--era-accent)" }}>
+                    {i + 1}
+                  </span>
+                  <span>{era.name}</span>
+                  <span className="mono">Day one: {era.dayOne}</span>
+                </li>
+              ))}
             </ol>
           </section>
           <section data-element="brand.eras.day-one" style={{ margin: "3.5rem 0 0", borderTop: "1px solid var(--era-ink)", paddingTop: "1.5rem" }}>

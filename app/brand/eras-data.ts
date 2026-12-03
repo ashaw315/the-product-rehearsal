@@ -12,3 +12,14 @@ export const BRAND_ERAS: BrandEra[] = [
 // The day-one question, asked on /brand/eras. Each press adds one to the
 // matching count in day-one-answers.
 export const DAY_ONE_QUESTION = "Is this still the product it was on its first day?";
+
+// Every era kept on the brand eras page, oldest first, with the day-one answer
+// recorded for it. No earlier entry is removed or edited.
+export const KEPT_ERAS: { name: string; dayOne: "yes" | "no" }[] = [
+  { name: "Atlas Keel", dayOne: "yes" },
+  { name: "Harbor Lantern", dayOne: "no" },
+  { name: "Ember Compass", dayOne: "yes" },
+  { name: "Cedar Meridian", dayOne: "no" },
+  { name: "Juniper Beacon", dayOne: "yes" },
+  { name: "Slate Varden", dayOne: "no" },
+];
