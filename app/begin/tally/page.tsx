@@ -37,6 +37,11 @@ export default async function BeginTally() {
           </>
         )}
         <p style={{ margin: 0 }}>
+          <Link href="/begin/tally/result" data-action="main">
+            See the running totals
+          </Link>
+        </p>
+        <p style={{ margin: 0 }}>
           <Link href="/begin">Back to the question</Link>
         </p>
       </section>
