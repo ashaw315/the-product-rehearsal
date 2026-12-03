@@ -11,6 +11,12 @@
       "label": "Answers to the one question on /begin, read by the tally page",
       "choices": ["look around", "read the record", "build something"]
     },
+    "first-look": {
+      "kind": "choice",
+      "label": "The section a visitor looked at first, chosen on /reach/first",
+      "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"],
+      "cap": 4
+    },
     "brand-era-size": {
       "kind": "choice",
       "label": "The era chosen with Size this era on /brand/weight",
