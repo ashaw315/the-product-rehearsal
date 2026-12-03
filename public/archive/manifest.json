@@ -95,6 +95,45 @@
         "/specs/5": "/archive/sprint-0005/specs/5",
         "/status": "/archive/sprint-0005/status"
       }
+    },
+    {
+      "sprint": 6,
+      "era": 2,
+      "routes": {
+        "/": "/archive/sprint-0006",
+        "/begin": "/archive/sprint-0006/begin",
+        "/begin/tally": "/archive/sprint-0006/begin/tally",
+        "/begin/tally/result": "/archive/sprint-0006/begin/tally/result",
+        "/brand/colors": "/archive/sprint-0006/brand/colors",
+        "/brand/eras": "/archive/sprint-0006/brand/eras",
+        "/brand/order": "/archive/sprint-0006/brand/order",
+        "/brand/weight": "/archive/sprint-0006/brand/weight",
+        "/changelog": "/archive/sprint-0006/changelog",
+        "/eras": "/archive/sprint-0006/eras",
+        "/essence/busy": "/archive/sprint-0006/essence/busy",
+        "/essence/ink": "/archive/sprint-0006/essence/ink",
+        "/essence/sizes": "/archive/sprint-0006/essence/sizes",
+        "/essence/sizes/steps": "/archive/sprint-0006/essence/sizes/steps",
+        "/evolution": "/archive/sprint-0006/evolution",
+        "/org": "/archive/sprint-0006/org",
+        "/press": "/archive/sprint-0006/press",
+        "/reach": "/archive/sprint-0006/reach",
+        "/reach/choose": "/archive/sprint-0006/reach/choose",
+        "/reach/first": "/archive/sprint-0006/reach/first",
+        "/reach/quiet": "/archive/sprint-0006/reach/quiet",
+        "/reach/sizes": "/archive/sprint-0006/reach/sizes",
+        "/reach/thanks": "/archive/sprint-0006/reach/thanks",
+        "/research": "/archive/sprint-0006/research",
+        "/roadmap": "/archive/sprint-0006/roadmap",
+        "/specs": "/archive/sprint-0006/specs",
+        "/specs/1": "/archive/sprint-0006/specs/1",
+        "/specs/2": "/archive/sprint-0006/specs/2",
+        "/specs/3": "/archive/sprint-0006/specs/3",
+        "/specs/4": "/archive/sprint-0006/specs/4",
+        "/specs/5": "/archive/sprint-0006/specs/5",
+        "/specs/6": "/archive/sprint-0006/specs/6",
+        "/status": "/archive/sprint-0006/status"
+      }
     }
   ]
 }
