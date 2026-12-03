@@ -42,6 +42,34 @@ export default async function BeginTally() {
       <p data-element="begin.tally.total" className="prose" style={{ margin: "2rem 0" }}>
         Total answers: {total}
       </p>
+      <section data-element="begin.tally.weight" style={{ maxWidth: "28rem", margin: "3rem 0 0" }}>
+        <h2 className="label" style={{ margin: "0 0 1.25rem", color: "var(--era-ink)" }}>
+          Weight of answers
+        </h2>
+        {[...rows]
+          .sort((a, b) => b.count - a.count)
+          .map((r) => (
+            <div
+              key={r.label}
+              data-element={`begin.tally.weight.${r.label.toLowerCase().replace(/\s+/g, "-")}`}
+              style={{ margin: "0 0 1.25rem" }}
+            >
+              <p className="label" style={{ margin: "0 0 0.4rem", color: "var(--era-ink)" }}>
+                {r.label}: {r.count}
+              </p>
+              <div
+                style={{
+                  width: `${Math.round((r.count / largest) * 1000) / 10}%`,
+                  height: "0.75rem",
+                  background: "var(--era-accent)",
+                }}
+              />
+            </div>
+          ))}
+        <Link href="/begin/tally/result" data-action="main" data-element="begin.tally.weight.show">
+          Show weight
+        </Link>
+      </section>
       <p data-element="begin.tally.result-link" style={{ margin: "0 0 1rem" }}>
         <Link href="/begin/tally/result">See the result</Link>
       </p>
