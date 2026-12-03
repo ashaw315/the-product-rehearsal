@@ -162,6 +162,11 @@ export default async function Home() {
             Ink and sizes
           </Link>
         </p>
+        <p data-element="home.where-link" style={{ marginTop: "1rem" }}>
+          <Link href="/essence/where" style={{ color: "var(--era-accent)" }}>
+            Where you are
+          </Link>
+        </p>
       </Scene>
     </main>
   );
