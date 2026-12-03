@@ -52,6 +52,11 @@ export default function EssenceSizes() {
         </ol>
       </section>
       <p style={{ marginTop: "2rem" }}>
+        <Link href="/essence/sizes/steps" data-element="essence.sizes.steps-link" style={{ color: "var(--era-accent)" }}>
+          Check the three size steps
+        </Link>
+      </p>
+      <p style={{ marginTop: "1rem" }}>
         <Link href="/essence/ink" data-element="essence.sizes.back">
           Back to the ink ledger
         </Link>
