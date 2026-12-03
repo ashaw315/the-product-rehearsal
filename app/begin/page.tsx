@@ -28,6 +28,11 @@ export default async function Begin() {
           Back to the homepage
         </Link>
       </p>
+      <p style={{ marginTop: "1rem" }}>
+        <Link href="/begin/tally" data-element="begin.tally.link">
+          See what other visitors chose
+        </Link>
+      </p>
     </Frame>
   );
 }
