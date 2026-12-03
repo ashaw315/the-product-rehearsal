@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
@@ -23,6 +24,24 @@ export default async function Home() {
             <Line era={era} />
           </div>
         </Layer>
+        <section data-element="home.reading" style={{ margin: "2.5rem 0" }}>
+          <p className="prose" style={{ margin: "0 0 1.25rem" }}>
+            This is the product, built in public one sprint at a time.
+          </p>
+          <p className="prose" style={{ margin: "0 0 1.25rem" }}>
+            The line above is its current era, and it changes with each release.
+          </p>
+          <p className="prose" style={{ margin: "0 0 1.75rem" }}>
+            Press the button to answer one question, and see what others chose.
+          </p>
+          <Link
+            href="/begin"
+            data-element="home.reading.begin"
+            style={{ display: "inline-block", padding: "0.5rem 1rem", border: "1px solid var(--era-ink)", color: "var(--era-ink)" }}
+          >
+            Begin
+          </Link>
+        </section>
         <Reveal>
           <div data-element="home.scaffold">
             <div data-element="home.scaffold.update">
