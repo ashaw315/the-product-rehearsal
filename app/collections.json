@@ -20,6 +20,7 @@
     "busy-scale": { "kind": "choice", "choices": ["1", "2", "3", "4", "5"] },
     "quiet-choice": { "kind": "choice", "choices": ["keep reading", "go back"] },
     "size-step-check": { "kind": "choice", "choices": ["yes", "no"] },
+    "essence-lost": { "kind": "count", "cap": 9999 },
     "essence-pick": {
       "kind": "choice",
       "cap": 9999,
