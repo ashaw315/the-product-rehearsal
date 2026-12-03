@@ -22,7 +22,7 @@ export default async function Home() {
     <main className="pad">
       <Scene className="hero">
         <Layer depth={0.2}>
-          <div data-element="home.line">
+          <div data-element="home.line" id="line">
             <Line era={era} />
           </div>
         </Layer>
@@ -101,7 +101,7 @@ export default async function Home() {
             <Deprecated era={era} sprint={1} />
           </div>
         </Reveal>
-        <div data-element="home.begin" style={{ marginTop: "3rem", maxWidth: "100%" }}>
+        <div id="begin" data-element="home.begin" style={{ marginTop: "3rem", maxWidth: "100%" }}>
           <div
             data-element="home.begin.box"
             style={{
