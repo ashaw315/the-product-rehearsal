@@ -98,6 +98,28 @@ export default async function Home() {
             <Deprecated era={era} sprint={1} />
           </div>
         </Reveal>
+        <section
+          data-element="home.plain"
+          style={{ borderTop: "1px solid var(--era-ink)", margin: "3rem 0 0", padding: "1.25rem 0 0", maxWidth: "40rem" }}
+        >
+          <p style={{ margin: "0 0 0.5rem", fontWeight: 400 }}>The box above is the product&rsquo;s foundation, stated in one line.</p>
+          <p style={{ margin: "0 0 0.5rem", fontWeight: 400 }}>Press the button to begin, and answer one question.</p>
+          <p style={{ margin: "0 0 1rem", fontWeight: 400 }}>Nothing you type is stored; only counts are kept.</p>
+          <a
+            href="/begin"
+            style={{
+              display: "inline-block",
+              padding: "0.4rem 0.9rem",
+              fontSize: "0.875rem",
+              background: "var(--era-accent)",
+              color: "var(--era-ground)",
+              borderRadius: "8px",
+              textDecoration: "none",
+            }}
+          >
+            Begin
+          </a>
+        </section>
       </Scene>
     </main>
   );
