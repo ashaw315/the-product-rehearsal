@@ -40,9 +40,12 @@ export default async function BeginTally() {
               </p>
             </>
           )}
-          <p style={{ margin: "2rem 0 0" }}>
+          <p style={{ margin: "2rem 0 0", display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
             <Link href="/begin" style={{ color: "var(--era-accent)" }}>
               Answer the question
+            </Link>
+            <Link href="/begin/tally/result" data-element="begin.tally.result-link" style={{ color: "var(--era-accent)" }}>
+              Running totals
             </Link>
           </p>
         </section>
