@@ -186,6 +186,11 @@ export default async function Home() {
             </a>
           </p>
         </section>
+        <footer data-element="home.footer" style={{ margin: "4rem 0 0", paddingTop: "1rem", borderTop: "1px solid var(--era-ink)" }}>
+          <a href="/essence/ink" data-element="home.footer.ink" style={{ color: "var(--era-accent)" }}>
+            Ink and sizes
+          </a>
+        </footer>
       </Scene>
     </main>
   );
