@@ -23,7 +23,7 @@ describe("the plain reading on the homepage", () => {
     const html = renderToStaticMarkup(await Home());
     const start = html.indexOf('data-element="home.plain"');
     expect(start).toBeGreaterThan(-1);
-    const section = html.slice(start);
+    const section = html.slice(start, html.indexOf("</section>", start));
     expect(section.match(/<p[ >]/g)?.length).toBe(3);
     expect(section).toContain('href="/begin"');
     expect(section).not.toMatch(/sign in|log in|login/i);

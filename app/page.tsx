@@ -1,4 +1,4 @@
-import { getSprintCount } from "@/lib/product-metrics";
+import { getEngagement, getFeatureCount, getNorthStar, getSprintCount, getVelocity } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -11,9 +11,30 @@ async function currentSprint(): Promise<number> {
   }
 }
 
+// A figure that can't be read yet shows 0 rather than breaking the page.
+async function figure(read: () => Promise<number>): Promise<number> {
+  try {
+    return await read();
+  } catch {
+    return 0;
+  }
+}
+
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
+  const [northStar, engagement, velocity, features] = await Promise.all([
+    figure(() => getNorthStar()),
+    figure(() => getEngagement()),
+    figure(() => getVelocity()),
+    figure(() => getFeatureCount()),
+  ]);
+  const reach = [
+    { key: "north-star", label: "North star", value: northStar },
+    { key: "engagement", label: "Engagement", value: engagement },
+    { key: "velocity", label: "Velocity", value: velocity },
+    { key: "features", label: "Features", value: features },
+  ];
 
   return (
     <main className="pad">
@@ -119,6 +140,35 @@ export default async function Home() {
           >
             Begin
           </a>
+        </section>
+        <section data-element="home.reach" style={{ margin: "3rem 0 0", padding: "1.25rem 0 0", borderTop: "1px solid var(--era-ink)" }}>
+          <h2 className="heading" style={{ margin: "0 0 1.5rem", fontSize: "1.5rem" }}>
+            Reach
+          </h2>
+          <dl style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", margin: 0 }}>
+            {reach.map((f, i) => (
+              <div
+                key={f.key}
+                data-element={`home.reach.${f.key}`}
+                style={{ padding: "0 1rem", borderLeft: i === 0 ? "none" : "1px solid var(--era-ink)" }}
+              >
+                <dt className="label" style={{ margin: 0 }}>
+                  <span aria-hidden="true" style={{ color: "var(--era-accent)", marginRight: "0.5rem" }}>
+                    {i + 1}
+                  </span>
+                  {f.label}
+                </dt>
+                <dd className="metric" style={{ margin: "0.5rem 0 0", fontSize: "2.5rem", lineHeight: 1.1 }}>
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p style={{ margin: "1.5rem 0 0" }}>
+            <a href="/reach" data-element="home.reach.link" style={{ color: "var(--era-accent)" }}>
+              Give reach
+            </a>
+          </p>
         </section>
       </Scene>
     </main>
