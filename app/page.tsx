@@ -147,6 +147,17 @@ export default async function Home() {
               Give reach
             </Link>
           </section>
+          <section data-element="home.brand-eras" style={{ margin: "4rem 0 0" }}>
+            <h2 className="heading" style={{ margin: "0 0 1rem" }}>
+              Where the brand has been
+            </h2>
+            <p className="prose" style={{ margin: "0 0 1.25rem" }}>
+              The eras page lists each brand restatement, oldest first, with its statement.
+            </p>
+            <Link data-element="home.brand-eras.link" href="/brand/eras" style={buttonStyle}>
+              Brand eras
+            </Link>
+          </section>
         </Reveal>
       </Scene>
     </main>
