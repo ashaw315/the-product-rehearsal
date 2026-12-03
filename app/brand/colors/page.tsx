@@ -3,9 +3,23 @@ import { getSprintCount } from "@/lib/product-metrics";
 import { eraForSprint } from "@/design";
 import { Frame } from "@/app/components/Frame";
 import { rule } from "@/app/components/styles";
+import { Bars } from "@/app/components/Bars";
 import { SwatchCopy } from "./SwatchCopy";
 
 export const dynamic = "force-dynamic";
+
+// How much of the product each color and stripe carries, as a share of the page.
+// Set by hand from the design book: the ground is most of every page, the ink
+// and second tone carry the text and the planes, the accent the controls.
+const USE = [
+  { name: "ground", share: 46 },
+  { name: "ink", share: 26 },
+  { name: "second", share: 14 },
+  { name: "accent", share: 9 },
+  { name: "striped bar", share: 3 },
+  { name: "solid patch", share: 2 },
+  { name: "hatched band", share: 1 },
+];
 
 // The stripes and blocks the product uses, with what each one means.
 const STRIPES = [
@@ -103,6 +117,20 @@ export default async function BrandColors() {
             </li>
           ))}
         </ol>
+      </section>
+      <section id="weight-of-color" data-element="brand.colors.weight" style={{ marginTop: "3rem" }}>
+        <h2 className="heading" style={{ margin: "0 0 1rem", color: "var(--era-ink)", fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)" }}>
+          Weight of color
+        </h2>
+        <div style={{ maxWidth: "70%", marginBottom: "1.5rem" }}>
+          <Bars
+            element="brand.colors.weight.rows"
+            rows={[...USE].sort((a, b) => b.share - a.share).map((u) => ({ key: u.name, label: u.name, value: u.share }))}
+          />
+        </div>
+        <a href="#weight-of-color" data-action="main" data-element="brand.colors.weight.size" style={{ color: "var(--era-accent)" }}>
+          Size the key
+        </a>
       </section>
       <p style={{ marginTop: "2rem" }}>
         <Link href="/brand/colors/check" data-element="brand.colors.check-link" style={{ color: "var(--era-accent)" }}>
