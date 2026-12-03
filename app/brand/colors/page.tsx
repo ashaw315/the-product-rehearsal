@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { eraForSprint, eraVars } from "@/design";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Swatch } from "../../components/Swatch";
@@ -40,6 +41,9 @@ export default async function BrandColors() {
         />
         <p style={{ margin: 0 }}>
           The stripe runs at 45 degrees, in bands of ten pixels of ground and ten of the second colour, and it marks what has been deprecated.
+        </p>
+        <p style={{ margin: 0 }}>
+          <Link href="/brand/colors/check">Check the stripes</Link>
         </p>
       </section>
     </main>
