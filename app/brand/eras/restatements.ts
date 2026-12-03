@@ -15,3 +15,14 @@ export function wordsOf(text: string): string[] {
     .split(/\s+/)
     .filter(Boolean);
 }
+
+// The words added and removed going from one statement to the next. Words are
+// compared without regard to case or punctuation, and each word counts once.
+export function wordChanges(from: string, to: string): { added: string[]; removed: string[] } {
+  const before = new Set(wordsOf(from));
+  const after = new Set(wordsOf(to));
+  return {
+    added: [...after].filter((w) => !before.has(w)),
+    removed: [...before].filter((w) => !after.has(w)),
+  };
+}

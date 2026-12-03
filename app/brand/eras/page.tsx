@@ -2,7 +2,7 @@ import { tally } from "@/lib/store";
 import { Frame } from "@/app/components/Frame";
 import { ChoicePress } from "@/app/components/Press";
 import { rule } from "@/app/components/styles";
-import { RESTATEMENTS } from "./restatements";
+import { RESTATEMENTS, wordChanges } from "./restatements";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +24,44 @@ export default async function BrandEras() {
           </li>
         ))}
       </ol>
+      <section data-element="brand.eras.changes" style={{ margin: "0 0 3rem" }}>
+        <h2 className="heading" style={{ margin: "0 0 1rem", color: "var(--era-ink)", fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)" }}>
+          What changed between eras
+        </h2>
+        <table style={{ width: "100%", borderCollapse: "collapse", borderTop: rule }}>
+          <thead>
+            <tr>
+              <th scope="col" className="label" style={{ textAlign: "left", padding: "0.5rem 0.75rem 0.5rem 0" }}>
+                Added
+              </th>
+              <th scope="col" className="label" style={{ textAlign: "left", padding: "0.5rem 0" }}>
+                Removed
+              </th>
+            </tr>
+          </thead>
+          {RESTATEMENTS.slice(1).map((later, i) => {
+            const earlier = RESTATEMENTS[i];
+            const { added, removed } = wordChanges(earlier.statement, later.statement);
+            return (
+              <tbody key={later.name} data-element="brand.eras.changes.pair" style={{ borderBottom: rule }}>
+                <tr>
+                  <th scope="rowgroup" colSpan={2} style={{ textAlign: "left", padding: "0.75rem 0 0.25rem", color: "var(--era-ink)", fontWeight: "inherit" }}>
+                    {earlier.name} to {later.name}
+                  </th>
+                </tr>
+                <tr style={{ background: "var(--era-second)" }}>
+                  <td data-element="brand.eras.changes.added" style={{ padding: "0.5rem 0.75rem 0.5rem 0", color: "var(--era-accent)", verticalAlign: "top" }}>
+                    {added.join(", ")}
+                  </td>
+                  <td data-element="brand.eras.changes.removed" style={{ padding: "0.5rem 0", color: "var(--era-ink)", verticalAlign: "top" }}>
+                    {removed.join(", ")}
+                  </td>
+                </tr>
+              </tbody>
+            );
+          })}
+        </table>
+      </section>
       <ChoicePress
         element="brand.eras.vote"
         collection="day-one-answers"
