@@ -128,6 +128,20 @@ export default async function Home() {
           </div>
         </Reveal>
       </Scene>
+      <section data-element="home.brand-eras" style={{ margin: "3rem 0", padding: "2rem 0", background: "var(--era-second)" }}>
+        <h2
+          className="label"
+          style={{ margin: "0 0 1rem", color: "var(--era-ink)", transform: "rotate(-0.6deg)", transformOrigin: "left top" }}
+        >
+          Where the brand has been
+        </h2>
+        <p className="prose" style={{ margin: "0 0 1rem", color: "var(--era-ink)" }}>
+          The brand eras page sets out each restatement of the brand, oldest first.
+        </p>
+        <Link href="/brand/eras" data-element="home.brand-eras.link" style={{ color: "var(--era-accent)" }}>
+          Brand eras
+        </Link>
+      </section>
       {figures ? (
       <section data-element="home.reach" style={{ margin: "4rem 0 2rem" }}>
         <h2 className="heading" style={{ margin: "0 0 2rem" }}>
