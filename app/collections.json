@@ -16,6 +16,7 @@
     "tally-weight-views": { "kind": "count" },
     "color-key-sizes": { "kind": "count" },
     "brand-order-first": { "kind": "choice", "choices": ["heading", "box", "foundation card"] },
+    "brand-shadow-clear": { "kind": "choice", "choices": ["yes", "no"] },
     "first-look": { "kind": "choice", "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"] },
     "era-size": {
       "kind": "choice",
