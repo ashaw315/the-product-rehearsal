@@ -31,7 +31,7 @@ export default async function Home() {
               </Reversal>
             </div>
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
-              <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="start" scale={1}>
+              <Reversal sprint={5} department="Growth" rotate={-1.5} anchor="start" scale={0.9}>
                 <div
                   data-element="home.scaffold.brand.update"
                   style={{
@@ -68,16 +68,18 @@ export default async function Home() {
                   </p>
                 </div>
               </Reversal>
-              <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
-                <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
-                  <p className="prose" style={{ margin: 0 }}>
-                    The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
-                    not run past the right edge of the screen. It states the ink figure of 0.245 and the reach figure of
-                    0.253 in full, with the same words the foundation wrote. It is era 1 of the brand, and it is read as the
-                    start of the record.
-                  </p>
-                </div>
-              </Reversal>
+              <div data-element="home.scaffold.brand.clear" style={{ marginTop: "2.5rem", maxWidth: "100%" }}>
+                <Reversal sprint={3} department="Brand" rotate={-1.2} anchor="start" scale={0.95}>
+                  <div style={{ padding: "1rem 1.25rem", borderLeft: "6px solid var(--era-accent)" }}>
+                    <p className="prose" style={{ margin: 0 }}>
+                      The foundation card sits inside the page grid at the width of the heading. It does not tilt and does
+                      not run past the right edge of the screen. It states the ink figure of 0.245 and the reach figure of
+                      0.253 in full, with the same words the foundation wrote. It is era 1 of the brand, and it is read as the
+                      start of the record.
+                    </p>
+                  </div>
+                </Reversal>
+              </div>
               <Deprecated era={era} sprint={4} />
             </div>
             <div data-element="home.scaffold.growth">
