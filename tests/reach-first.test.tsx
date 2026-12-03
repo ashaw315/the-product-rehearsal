@@ -22,6 +22,12 @@ describe("the first look page (PM-5-18)", () => {
     expect(html).toContain(">Choose first look</button>");
   });
 
+  it("the Choose first look button is pressable on first load, before any choice is picked", () => {
+    const html = renderToStaticMarkup(<ReachFirst />);
+    const button = html.match(/<button[^>]*data-action="main"[^>]*>/)?.[0] ?? "";
+    expect(button).not.toContain("disabled");
+  });
+
   it("declares the first-look collection with the same four sections", () => {
     const choices = (declared as { collections: Record<string, { choices?: string[] }> }).collections["first-look"]
       .choices;

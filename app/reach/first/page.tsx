@@ -13,6 +13,7 @@ export default function ReachFirst() {
           element="reach.first.form"
           collection="first-look"
           submitLabel="Choose first look"
+          alwaysPressable
           rowStyle={{ padding: "1.75rem 0" }}
           options={[
             { value: "homepage brand card", label: "Homepage brand card" },
