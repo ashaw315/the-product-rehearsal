@@ -11,6 +11,11 @@
       "label": "Answers to the one question on /begin, read by the tally page",
       "choices": ["look around", "read the record", "build something"]
     },
+    "brand-era-size": {
+      "kind": "choice",
+      "label": "The era chosen with Size this era on /brand/weight",
+      "choices": ["Atlas Keel", "Harbor Lantern", "Ember Compass"]
+    },
     "colors-stripe-check": {
       "kind": "choice",
       "label": "The stripe chosen on /brand/colors/check",

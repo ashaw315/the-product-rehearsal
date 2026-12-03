@@ -92,6 +92,11 @@ export default async function BrandEras() {
             />
           </section>
           <p style={{ margin: "2.5rem 0 0" }}>
+            <Link href="/brand/weight" data-element="brand.eras.weight-link" style={{ color: "var(--era-accent)" }}>
+              Weight of the eras
+            </Link>
+          </p>
+          <p style={{ margin: "1rem 0 0" }}>
             <Link href="/" style={{ color: "var(--era-accent)" }}>
               Back to the homepage
             </Link>
