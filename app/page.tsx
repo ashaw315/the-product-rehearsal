@@ -39,7 +39,7 @@ export default async function Home() {
           </div>
         </Layer>
         <Reveal>
-          <div data-element="home.scaffold">
+          <div data-element="home.scaffold" id="foundation">
             <div data-element="home.scaffold.update">
               <Reversal sprint={1} department="Essence">
                 <p className="prose">Foundation, Sprint 0</p>
@@ -119,7 +119,7 @@ export default async function Home() {
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
           </div>
-          <section data-element="home.reading" className="prose" style={{ margin: "2.5rem 0 0" }}>
+          <section data-element="home.reading" id="reading" className="prose" style={{ margin: "2.5rem 0 0" }}>
             <p style={{ margin: "0 0 0.5rem" }}>This page is the product&apos;s record, built in public.</p>
             <p style={{ margin: "0 0 0.5rem" }}>Each sprint adds to it, and nothing on it is removed.</p>
             <p style={{ margin: "0 0 1.25rem" }}>Press Begin to answer one question and read the record.</p>
@@ -127,7 +127,7 @@ export default async function Home() {
               Begin
             </Link>
           </section>
-          <section data-element="home.reach" style={{ margin: "3.5rem 0 0" }}>
+          <section data-element="home.reach" id="reach" style={{ margin: "3.5rem 0 0" }}>
             <h2 className="heading" style={{ margin: "0 0 1.5rem" }}>
               Reach
             </h2>
@@ -147,7 +147,7 @@ export default async function Home() {
               Give reach
             </Link>
           </section>
-          <section data-element="home.brand-eras" style={{ margin: "4rem 0 0" }}>
+          <section data-element="home.brand-eras" id="brand-eras" style={{ margin: "4rem 0 0" }}>
             <h2 className="heading" style={{ margin: "0 0 1rem" }}>
               Where the brand has been
             </h2>
@@ -158,7 +158,7 @@ export default async function Home() {
               Brand eras
             </Link>
           </section>
-          <footer data-element="home.footer" style={{ margin: "4rem 0 0", display: "flex", gap: "2rem" }}>
+          <footer data-element="home.footer" id="footer" style={{ margin: "4rem 0 0", display: "flex", gap: "2rem" }}>
             <Link href="/essence/ink">Ink and sizes</Link>
             <Link href="/essence/where">Where you are</Link>
           </footer>
