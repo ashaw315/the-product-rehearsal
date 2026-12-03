@@ -47,7 +47,7 @@ export default async function Home() {
         <Reveal>
           <div data-element="home.scaffold">
             <div data-element="home.scaffold.update">
-              <Reversal sprint={1} department="Essence" rotate={1.5} anchor="start" scale={1}>
+              <Reversal sprint={1} department="Essence" rotate={0.5} anchor="start" scale={1}>
                 <p className="prose">Foundation, Sprint 0</p>
               </Reversal>
             </div>
@@ -78,7 +78,7 @@ export default async function Home() {
                     borderRadius: "0",
                     marginLeft: "auto",
                     marginTop: "2.5rem",
-                    maxWidth: "26rem",
+                    maxWidth: "20rem",
                     overflowWrap: "anywhere",
                   }}
                 >
