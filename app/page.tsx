@@ -33,8 +33,20 @@ export default async function Home() {
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
               <div
                 data-element="home.scaffold.brand.update-slot"
-                style={{ width: "66%", marginLeft: "auto", maxWidth: "100%" }}
+                style={{ width: "100%", maxWidth: "100%" }}
               >
+                <Reversal sprint={8} department="Growth">
+                  <p className="label" style={{ margin: "0 0 0.5rem" }}>
+                    Updated in Sprint 8
+                  </p>
+                  <p className="prose" style={{ margin: 0 }}>
+                    This slot holds the newest decision for the brand. It sits at the full width of the card it replaces, and the
+                    decision it replaces stays visible beneath it, labeled Earlier decision.
+                  </p>
+                </Reversal>
+                <p className="label" style={{ margin: "1rem 0 0.5rem" }}>
+                  Earlier decision
+                </p>
                 <Reversal sprint={5} department="Growth">
                   <div
                     data-element="home.scaffold.brand.update"
