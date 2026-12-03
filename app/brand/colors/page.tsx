@@ -2,6 +2,7 @@ import Link from "next/link";
 import { eraForSprint } from "@/design";
 import { getSprintCount } from "@/lib/product-metrics";
 import CopyValue from "@/app/components/CopyValue";
+import ColorWeight from "@/app/components/ColorWeight";
 
 export const dynamic = "force-dynamic";
 
@@ -72,6 +73,7 @@ export default async function BrandColors() {
           Stripe: ground and second bands, 10 pixels each, at 45 degrees. It marks deprecated work.
         </p>
       </section>
+      <ColorWeight palette={palette} />
     </main>
   );
 }
