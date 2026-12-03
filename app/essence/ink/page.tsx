@@ -59,6 +59,11 @@ export default async function EssenceInk() {
         </tbody>
       </table>
       <p style={{ marginTop: "2rem" }}>
+        <Link href="/essence/sizes" data-element="essence.ink.sizes-link">
+          Type and weight
+        </Link>
+      </p>
+      <p style={{ marginTop: "1rem" }}>
         <Link href="/" data-element="essence.ink.back">
           Back to the homepage
         </Link>
