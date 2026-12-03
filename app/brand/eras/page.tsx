@@ -3,6 +3,7 @@ import { Scene } from "@/design";
 import { tally, type Tally } from "@/lib/store";
 import { PressChoices } from "@/app/components/PressChoices";
 import { BRAND_ERAS, DAY_ONE_QUESTION } from "@/app/brand/eras-data";
+import { wordChanges } from "@/app/brand/eras-diff";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,44 @@ export default async function BrandEras() {
               </li>
             ))}
           </ol>
+          <section data-element="brand.eras.changes" style={{ margin: "3rem 0 0", borderTop: "1px solid var(--era-ink)", paddingTop: "1.5rem" }}>
+            <h2 className="label" style={{ margin: "0 0 1rem" }}>
+              What changed between eras
+            </h2>
+            <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {BRAND_ERAS.slice(1).map((era, i) => {
+                const earlier = BRAND_ERAS[i];
+                const { added, removed } = wordChanges(earlier.statement, era.statement);
+                return (
+                  <li
+                    key={`${earlier.name}-${era.name}`}
+                    data-element={`brand.eras.change.${i + 1}`}
+                    style={{ padding: "1rem 0", borderTop: "1px solid var(--era-ink)" }}
+                  >
+                    <p style={{ margin: "0 0 0.5rem" }}>
+                      {earlier.name} to {era.name}
+                    </p>
+                    <p style={{ margin: "0 0 0.25rem", fontSize: "1.125rem" }}>
+                      Added:{" "}
+                      {added.map((w) => (
+                        <span key={w} data-added={w} style={{ color: "var(--era-accent)", marginRight: "0.5rem" }}>
+                          {w}
+                        </span>
+                      ))}
+                    </p>
+                    <p style={{ margin: 0, fontSize: "1.125rem" }}>
+                      Removed:{" "}
+                      {removed.map((w) => (
+                        <span key={w} data-removed={w} style={{ marginRight: "0.5rem" }}>
+                          {w}
+                        </span>
+                      ))}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
           <section data-element="brand.eras.day-one" style={{ margin: "3.5rem 0 0", borderTop: "1px solid var(--era-ink)", paddingTop: "1.5rem" }}>
             <p style={{ margin: "0 0 1.25rem", fontSize: "1.25rem" }}>{DAY_ONE_QUESTION}</p>
             <PressChoices
