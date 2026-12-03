@@ -10,6 +10,11 @@
       "kind": "choice",
       "label": "Answers to the one question on /begin, as a count per choice",
       "choices": ["look around", "read the record", "build something"]
+    },
+    "reach-presses": {
+      "kind": "count",
+      "label": "Presses of Give reach, one count each",
+      "cap": 20000
     }
   }
 }
