@@ -83,6 +83,11 @@ export default async function EssenceInk() {
         </Link>
       </p>
       <p style={{ marginTop: "1rem" }}>
+        <Link href="/essence/busy" data-element="essence.ink.busy-link">
+          How busy does this page feel?
+        </Link>
+      </p>
+      <p style={{ marginTop: "1rem" }}>
         <Link href="/" data-element="essence.ink.back">
           Back to the homepage
         </Link>
