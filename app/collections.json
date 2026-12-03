@@ -55,6 +55,14 @@
       "choices": ["read the record", "try the flow", "see what changed", "look at the roadmap"],
       "cap": 9999
     },
+    "essence-lost": {
+      "kind": "count",
+      "cap": 9999
+    },
+    "essence-size": {
+      "kind": "choice",
+      "choices": ["small", "medium", "large"]
+    },
     "reach-visits": {
       "kind": "choice",
       "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/sizes"],

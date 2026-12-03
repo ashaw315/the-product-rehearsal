@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { send } from "@/lib/store-client";
 import { button } from "./styles";
 
@@ -12,6 +13,8 @@ export function CountPress({
   initial,
   large = false,
   choice,
+  afterHref,
+  afterLabel,
 }: {
   element: string;
   collection: string;
@@ -20,8 +23,12 @@ export function CountPress({
   large?: boolean;
   // When set, the press counts this one choice of a choice collection.
   choice?: string;
+  // A link shown once the press has been counted.
+  afterHref?: string;
+  afterLabel?: string;
 }) {
   const [total, setTotal] = useState(initial);
+  const [pressed, setPressed] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
 
   async function press() {
@@ -29,6 +36,7 @@ export function CountPress({
     try {
       const tally = await send(collection, choice ? { choice } : {});
       setTotal(choice ? tally.choices?.[choice] ?? 0 : tally.total);
+      setPressed(true);
     } catch (error) {
       setFailed((error as Error).message);
     }
@@ -51,6 +59,11 @@ export function CountPress({
       >
         {total}
       </span>
+      {pressed && afterHref ? (
+        <Link href={afterHref} style={{ color: "var(--era-accent)" }}>
+          {afterLabel ?? afterHref}
+        </Link>
+      ) : null}
       {failed ? <p role="alert">{failed}</p> : null}
     </div>
   );
