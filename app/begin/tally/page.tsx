@@ -26,7 +26,17 @@ export default async function BeginTally() {
           <>
             <ol data-element="begin.tally.chart" style={{ listStyle: "none", padding: 0, margin: 0 }}>
               {rows.map((r) => (
-                <li key={r.label} style={{ ...rowStyle, display: "grid", gridTemplateColumns: "1fr max-content", gap: "0.5rem 1.5rem" }}>
+                <li
+                  key={r.label}
+                  style={{
+                    ...rowStyle,
+                    display: "grid",
+                    gridTemplateColumns: "1fr max-content",
+                    gap: "0.5rem 1.5rem",
+                    alignContent: "center",
+                    minHeight: "4.5rem",
+                  }}
+                >
                   <span>{r.label}</span>
                   <span className="mono">{r.n}</span>
                   <span style={{ gridColumn: "1 / -1", height: "0.75rem", background: "var(--era-accent)", width: `${(r.n / largest) * 100}%` }} />
@@ -56,7 +66,7 @@ export default async function BeginTally() {
                 ))}
               </ol>
               <div style={{ display: "grid", justifyItems: "start" }}>
-                <Press collection="tally-weight-views" label="Show weight" initial={views.total} />
+                <Press collection="tally-weight-views" label="Show weight" initial={views.total} countMargin="0.5rem 0 0" />
               </div>
             </section>
           </>

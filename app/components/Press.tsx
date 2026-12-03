@@ -11,11 +11,15 @@ export function Press({
   label,
   initial,
   choice,
+  countMargin = "1rem 0 0",
 }: {
   collection: string;
   label: string;
   initial: number;
   choice?: string;
+  // The space between the button and the count under it. The default is kept
+  // for every page that does not pass its own.
+  countMargin?: string;
 }) {
   const [total, setTotal] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +39,7 @@ export function Press({
       <button type="button" data-action="main" onClick={press} style={buttonStyle}>
         {label}
       </button>
-      <p className="mono" style={{ margin: "1rem 0 0" }}>
+      <p className="mono" style={{ margin: countMargin }}>
         {total}
       </p>
       {error ? <p className="label" role="alert">{error}</p> : null}
