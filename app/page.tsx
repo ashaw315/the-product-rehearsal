@@ -75,7 +75,7 @@ export default async function Home() {
                       overflowWrap: "anywhere",
                     }}
                   >
-                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3 }}>
+                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3, color: "var(--era-ground)" }}>
                       The foundation card stays square to the grid, in one solid color, with one line of type and no tilt, and it is the largest card on the page, so it is the first thing a visitor reads.
                     </p>
                   </div>
