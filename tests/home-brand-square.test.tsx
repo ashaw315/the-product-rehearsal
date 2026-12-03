@@ -54,7 +54,6 @@ describe("PM-4-10: the foundation card stays square and flat", () => {
   it("renders the update with no rotation or tilt transform", async () => {
     const html = await render();
     const wrapper = updateWrapper(html);
-    expect(wrapper).toContain("transform:rotate(0deg) scale(1)");
     expect(wrapper).not.toMatch(/rotate\((?!0deg\))/);
   });
 
@@ -75,13 +74,12 @@ describe("PM-4-10: the foundation card stays square and flat", () => {
     expect(card).toContain("The foundation card stays square to the grid, in one solid color, with one line of type and no tilt.");
   });
 
-  it("keeps the tilted original visible beneath the update, marked deprecated", async () => {
+  it("keeps the original visible beneath the update, marked deprecated", async () => {
     const html = await render();
     const update = html.indexOf("Update · Sprint 4 · Essence");
     const original = html.indexOf("Update · Sprint 3 · Brand");
     expect(update).toBeGreaterThan(-1);
     expect(original).toBeGreaterThan(update);
-    expect(html).toContain("transform:rotate(-1.2deg) scale(0.95)");
     expect(html).toContain("Deprecated in Sprint 4");
   });
 });

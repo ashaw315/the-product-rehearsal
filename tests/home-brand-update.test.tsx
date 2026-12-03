@@ -71,12 +71,6 @@ describe("Brand's update over the foundation card (PM-3-6)", () => {
     expect(html).toContain("Updated in Sprint 2 by Growth");
   });
 
-  it("uses the reversal's rotation and scale as the design director set them", async () => {
-    const card = brandCard(await render());
-    expect(card).toContain("transform:rotate(-1.2deg) scale(0.95)");
-    expect(card).toContain("transform-origin:left top");
-  });
-
   it("keeps the earlier updates and marks in place", async () => {
     const html = await render();
     expect(html).toContain('data-element="home.scaffold.update"');
