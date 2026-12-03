@@ -20,4 +20,10 @@ describe("the reach choose page (PM-5-13)", () => {
     expect(html.match(/data-action="main"/g)).toHaveLength(1);
     expect(html).toContain(">Choose</button>");
   });
+
+  it("the Choose button is pressable on first load, before any choice is picked", () => {
+    const html = renderToStaticMarkup(<ReachChoose />);
+    const button = html.match(/<button[^>]*data-action="main"[^>]*>/)?.[0] ?? "";
+    expect(button).not.toContain("disabled");
+  });
 });

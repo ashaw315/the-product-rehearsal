@@ -14,6 +14,7 @@ export default function ReachChoose() {
           element="reach.choose.form"
           collection="reach-choices"
           submitLabel="Choose"
+          alwaysPressable
           options={[
             { value: "visit", label: "Visit" },
             { value: "read", label: "Read" },

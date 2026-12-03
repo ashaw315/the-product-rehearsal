@@ -14,19 +14,26 @@ export default function ChoiceForm({
   options,
   submitLabel,
   rowStyle,
+  alwaysPressable = false,
 }: {
   element: string;
   collection: string;
   options: ChoiceOption[];
   submitLabel: string;
   rowStyle?: CSSProperties;
+  // When true, the main button is pressable before any choice is picked. A press
+  // with nothing picked records nothing and asks the visitor to pick first.
+  alwaysPressable?: boolean;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [recorded, setRecorded] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function submit() {
-    if (!picked) return;
+    if (!picked) {
+      setError("Pick one choice first.");
+      return;
+    }
     setError(null);
     try {
       const next = await send(collection, { choice: picked });
@@ -76,7 +83,7 @@ export default function ChoiceForm({
       <button
         type="button"
         data-action="main"
-        disabled={!picked}
+        disabled={!picked && !alwaysPressable}
         onClick={submit}
         style={{
           padding: "0.75rem 1.5rem",
@@ -85,7 +92,7 @@ export default function ChoiceForm({
           border: "none",
           borderRadius: "8px",
           font: "inherit",
-          cursor: picked ? "pointer" : "default",
+          cursor: picked || alwaysPressable ? "pointer" : "default",
         }}
       >
         {submitLabel}
