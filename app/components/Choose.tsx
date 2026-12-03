@@ -4,7 +4,11 @@ import { useState } from "react";
 import { send } from "@/lib/store-client";
 import { buttonStyle, rowStyle } from "./ui";
 
-export type Option = { key: string; label: string };
+// A quiet option is drawn in the ground colour with an ink border, so the
+// page's lead option, the accent button, is the one that stands out.
+export type Option = { key: string; label: string; quiet?: boolean };
+
+const quietStyle = { ...buttonStyle, background: "var(--era-ground)", color: "var(--era-ink)" };
 
 // A set of fixed choices. Each button is the page's main action: a press adds
 // one entry for its key to the collection (and to any `also` collections), and
@@ -59,7 +63,7 @@ export function Choose({
         }}
       >
         {options.map((o) => (
-          <button key={o.key} type="button" data-action="main" onClick={() => press(o.key)} style={buttonStyle}>
+          <button key={o.key} type="button" data-action="main" onClick={() => press(o.key)} style={o.quiet ? quietStyle : buttonStyle}>
             {o.label}
           </button>
         ))}

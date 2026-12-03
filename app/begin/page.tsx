@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 // The three fixed choices. Each key is the one stored in the feature store.
 const BEGIN_OPTIONS: Option[] = [
   { key: "look around", label: "Look around" },
-  { key: "read the record", label: "Read the record" },
-  { key: "build something", label: "Build something" },
+  { key: "read the record", label: "Read the record", quiet: true },
+  { key: "build something", label: "Build something", quiet: true },
 ];
 
 // PM-8-2: one question, three fixed choices. A press counts one for its choice.
