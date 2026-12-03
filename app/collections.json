@@ -12,6 +12,7 @@
       "cap": 50,
       "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/where", "/essence/sizes"]
     },
+    "ink-reads": { "kind": "count" },
     "first-look": { "kind": "choice", "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"] },
     "era-size": {
       "kind": "choice",

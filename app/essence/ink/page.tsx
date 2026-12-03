@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getAllMetrics } from "@/lib/product-metrics";
 import { HOME_ELEMENTS } from "../../components/home-elements";
+import { Press } from "../../components/Press";
+import { readTally } from "../../components/store-read";
 import { rowStyle } from "../../components/ui";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +19,9 @@ export default async function InkLedger() {
   } catch {
     // The ledger still lists the elements when the metrics cannot be read.
   }
+  const weights = [...HOME_ELEMENTS].sort((a, b) => b.copy.length - a.copy.length);
+  const heaviest = Math.max(1, ...weights.map((el) => el.copy.length));
+  const inkReads = await readTally("ink-reads");
   return (
     <main className="pad" data-element="essence.ink.page">
       <section data-element="essence.ink.ledger" style={{ display: "grid", gap: "2rem", maxWidth: "48rem" }}>
@@ -47,6 +52,25 @@ export default async function InkLedger() {
         <p style={{ margin: 0 }}>
           <Link href="/essence/sizes">Type and weight</Link>
         </p>
+      </section>
+      <section data-element="essence.ink.weight" style={{ display: "grid", gap: "1.5rem", maxWidth: "48rem", marginTop: "3rem" }}>
+        <h2 className="heading" style={{ margin: 0, fontSize: "1.4rem" }}>
+          Ink weight
+        </h2>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.9rem" }}>
+          {weights.map((el) => (
+            <li key={el.id} data-element={`essence.ink.weight.${el.id.replace(/^home\./, "").replace(/\./g, "-")}`} data-ink={el.copy.length}>
+              <span style={{ display: "flex", justifyContent: "space-between" }}>
+                <span>{el.name}</span>
+                <span className="mono">{el.copy.length}</span>
+              </span>
+              <span
+                style={{ display: "block", height: "0.6rem", background: "var(--era-ink)", width: `${((el.copy.length / heaviest) * 100).toFixed(1)}%` }}
+              />
+            </li>
+          ))}
+        </ol>
+        <Press collection="ink-reads" label="Read ink weight" initial={inkReads.total} />
       </section>
     </main>
   );

@@ -14,7 +14,10 @@ import { HOME_ELEMENTS } from "../app/components/home-elements";
 
 describe("PM-8-10: the ink and sizes ledger", () => {
   it("lists at least six homepage elements, each once, with ink and type size", async () => {
-    const html = renderToStaticMarkup(await InkLedger());
+    const full = renderToStaticMarkup(await InkLedger());
+    // The Ink weight section (PM-8-18) lists the same elements, so the once-only
+    // check is made on the ledger above it.
+    const html = full.slice(0, full.indexOf('data-element="essence.ink.weight"'));
     expect(HOME_ELEMENTS.length).toBeGreaterThanOrEqual(6);
     for (const el of HOME_ELEMENTS) {
       expect(html.split(`>${el.name}<`)).toHaveLength(2);
