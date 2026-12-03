@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 import { button } from "@/app/components/styles";
+import { ReachSection } from "@/app/components/ReachSection";
 
 export const dynamic = "force-dynamic";
 
@@ -130,6 +131,7 @@ export default async function Home() {
             </p>
           </div>
         </div>
+        {await ReachSection()}
       </Scene>
     </main>
   );
