@@ -31,6 +31,27 @@
       "kind": "choice",
       "label": "The stripe a visitor chooses as the page ground, as a count per stripe",
       "choices": ["ground", "second", "accent", "ink"]
+    },
+    "page-visits": {
+      "kind": "choice",
+      "label": "Visits to each product page, as a count per page",
+      "choices": [
+        "/",
+        "/begin",
+        "/begin/tally",
+        "/begin/tally/result",
+        "/reach",
+        "/reach/choose",
+        "/reach/first",
+        "/reach/sizes",
+        "/brand/eras",
+        "/brand/weight",
+        "/brand/colors",
+        "/brand/colors/check",
+        "/essence/ink",
+        "/essence/sizes"
+      ],
+      "cap": 50
     }
   }
 }

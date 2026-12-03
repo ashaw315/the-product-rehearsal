@@ -29,6 +29,9 @@ export default async function Reach() {
       <p data-element="reach.choose-link" style={{ margin: "2rem 0 0" }}>
         <Link href="/reach/choose">Choose one</Link>
       </p>
+      <p data-element="reach.sizes-link" style={{ margin: "1rem 0 0" }}>
+        <Link href="/reach/sizes">Page sizes</Link>
+      </p>
     </main>
   );
 }

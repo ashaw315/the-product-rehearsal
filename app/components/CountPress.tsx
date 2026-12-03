@@ -8,6 +8,7 @@ import { send } from "@/lib/store-client";
 export default function CountPress({
   element,
   collection,
+  choice,
   label,
   initial,
   caption,
@@ -16,6 +17,8 @@ export default function CountPress({
 }: {
   element: string;
   collection: string;
+  /** For a choice collection: the choice this press counts. */
+  choice?: string;
   label: string;
   initial: number;
   caption: ReactNode;
@@ -28,8 +31,8 @@ export default function CountPress({
   async function press() {
     setError(null);
     try {
-      const next = await send(collection, {});
-      setTotal(next.total);
+      const next = await send(collection, choice === undefined ? {} : { choice });
+      setTotal(choice === undefined ? next.total : (next.choices?.[choice] ?? 0));
     } catch {
       setError("That press did not record. Please try again.");
     }
