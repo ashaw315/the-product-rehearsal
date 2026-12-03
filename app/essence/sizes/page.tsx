@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HOME_ELEMENTS } from "../../components/home-elements";
 import { rowStyle } from "../../components/ui";
 
@@ -47,6 +48,9 @@ export default function SizesLedger() {
           </ol>
         </div>
       </section>
+      <p style={{ margin: "2rem 0 0" }}>
+        <Link href="/essence/sizes/steps">Check the three size steps</Link>
+      </p>
     </main>
   );
 }
