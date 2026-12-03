@@ -15,6 +15,7 @@ export function Choose({
   options,
   initial,
   row = false,
+  after,
 }: {
   collection: string;
   also?: string[];
@@ -22,6 +23,9 @@ export function Choose({
   initial: Record<string, number>;
   // Lay the choices out in one row instead of a column.
   row?: boolean;
+  // Where the visitor goes once a choice is recorded, if anywhere. The chosen key
+  // is passed on as the choice query parameter.
+  after?: string;
 }) {
   const [counts, setCounts] = useState<Record<string, number>>(initial);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +38,10 @@ export function Choose({
       ]);
       setCounts(main.choices ?? {});
       setError(null);
+      if (after) {
+        const sep = after.includes("?") ? "&" : "?";
+        window.location.assign(`${after}${sep}choice=${encodeURIComponent(key)}`);
+      }
     } catch (caught) {
       setError((caught as Error).message);
     }

@@ -22,7 +22,7 @@ export default async function PickReach() {
         <h1 className="heading" style={{ margin: 0 }}>
           Pick the reach you want
         </h1>
-        <Choose collection="reach-picks" options={OPTIONS} initial={counts.choices} />
+        <Choose collection="reach-picks" options={OPTIONS} initial={counts.choices} after="/reach/pick/thanks" />
         <p style={{ margin: 0 }}>
           <Link href="/reach/choose">Back to the choice</Link>
         </p>
