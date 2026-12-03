@@ -17,6 +17,11 @@
       "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"],
       "cap": 4
     },
+    "brand-shadow-clear": {
+      "kind": "choice",
+      "label": "Yes or no: is the heading clear, asked on /brand/shadow",
+      "choices": ["yes", "no"]
+    },
     "brand-order-first": {
       "kind": "choice",
       "label": "Which homepage element a visitor read first, asked on /brand/order",
