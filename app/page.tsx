@@ -160,6 +160,7 @@ export default async function Home() {
           </section>
           <footer data-element="home.footer" style={{ margin: "4rem 0 0", display: "flex", gap: "2rem" }}>
             <Link href="/essence/ink">Ink and sizes</Link>
+            <Link href="/essence/where">Where you are</Link>
           </footer>
         </Reveal>
       </Scene>
