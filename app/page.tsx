@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getSprintCount } from "@/lib/product-metrics";
+import { getEngagement, getFeatureCount, getNorthStar, getSprintCount, getVelocity } from "@/lib/product-metrics";
 import { buttonStyle } from "./components/ui";
+import { readMetric } from "./components/metric-read";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,18 @@ async function currentSprint(): Promise<number> {
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
+  const [northStar, engagement, velocity, features] = await Promise.all([
+    readMetric(() => getNorthStar()),
+    readMetric(() => getEngagement()),
+    readMetric(() => getVelocity()),
+    readMetric(() => getFeatureCount()),
+  ]);
+  const reach = [
+    { label: "North star", value: northStar },
+    { label: "Engagement", value: engagement },
+    { label: "Velocity", value: velocity },
+    { label: "Features", value: features },
+  ];
 
   return (
     <main className="pad">
@@ -112,6 +125,26 @@ export default async function Home() {
             <p style={{ margin: "0 0 1.25rem" }}>Press Begin to answer one question and read the record.</p>
             <Link data-element="home.reading.begin" data-action="main" href="/begin" style={buttonStyle}>
               Begin
+            </Link>
+          </section>
+          <section data-element="home.reach" style={{ margin: "3.5rem 0 0" }}>
+            <h2 className="heading" style={{ margin: "0 0 1.5rem" }}>
+              Reach
+            </h2>
+            <dl style={{ display: "grid", gridTemplateColumns: "max-content 1fr", gap: "1.25rem 2.5rem", margin: 0 }}>
+              {reach.map((f) => (
+                <div key={f.label} style={{ display: "contents" }}>
+                  <dt className="label" style={{ alignSelf: "center" }}>
+                    {f.label}
+                  </dt>
+                  <dd className="metric" style={{ margin: 0, fontSize: "2.5rem", lineHeight: 1 }}>
+                    {f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Link data-element="home.reach.link" data-action="main" href="/reach" style={{ ...buttonStyle, marginTop: "2rem" }}>
+              Give reach
             </Link>
           </section>
         </Reveal>
