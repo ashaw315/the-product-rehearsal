@@ -55,6 +55,11 @@ export default function TypeLedger() {
             "essence.sizes.weight",
           )}
           <p style={{ margin: "2.5rem 0 0" }}>
+            <Link href="/essence/sizes/steps" data-element="essence.sizes.steps-link" style={{ color: "var(--era-accent)" }}>
+              Size steps
+            </Link>
+          </p>
+          <p style={{ margin: "1rem 0 0" }}>
             <Link href="/essence/ink" style={{ color: "var(--era-accent)" }}>
               Back to ink and sizes
             </Link>

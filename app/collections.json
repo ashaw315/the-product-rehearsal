@@ -47,6 +47,11 @@
       "label": "Yes or no: is the product still what it was on its first day",
       "choices": ["yes", "no"]
     },
+    "size-step-check": {
+      "kind": "choice",
+      "label": "Yes or no: is the foundation card the right size, asked on /essence/sizes/steps",
+      "choices": ["yes", "no"]
+    },
     "quiet-choice": {
       "kind": "choice",
       "label": "Keep reading or go back, on the one-column page /reach/quiet",
