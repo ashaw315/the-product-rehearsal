@@ -14,11 +14,14 @@ export function Choose({
   also = [],
   options,
   initial,
+  row = false,
 }: {
   collection: string;
   also?: string[];
   options: Option[];
   initial: Record<string, number>;
+  // Lay the choices out in one row instead of a column.
+  row?: boolean;
 }) {
   const [counts, setCounts] = useState<Record<string, number>>(initial);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +41,15 @@ export function Choose({
 
   return (
     <div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", alignItems: "flex-start" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: row ? "row" : "column",
+          flexWrap: "wrap",
+          gap: "1.25rem",
+          alignItems: row ? "center" : "flex-start",
+        }}
+      >
         {options.map((o) => (
           <button key={o.key} type="button" data-action="main" onClick={() => press(o.key)} style={buttonStyle}>
             {o.label}
