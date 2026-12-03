@@ -27,6 +27,9 @@ export default async function ReachChoose() {
         <p style={{ margin: 0 }}>
           <Link href="/reach/first">Where did your eye go first?</Link>
         </p>
+        <p style={{ margin: 0 }}>
+          <Link href="/reach/quiet">Read it in one column</Link>
+        </p>
       </section>
     </main>
   );

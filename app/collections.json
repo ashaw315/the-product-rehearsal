@@ -18,6 +18,7 @@
     "brand-order-first": { "kind": "choice", "choices": ["heading", "box", "foundation card"] },
     "brand-shadow-clear": { "kind": "choice", "choices": ["yes", "no"] },
     "busy-scale": { "kind": "choice", "choices": ["1", "2", "3", "4", "5"] },
+    "quiet-choice": { "kind": "choice", "choices": ["keep reading", "go back"] },
     "first-look": { "kind": "choice", "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"] },
     "era-size": {
       "kind": "choice",
