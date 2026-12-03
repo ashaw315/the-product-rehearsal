@@ -3,14 +3,9 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { send } from "@/lib/store-client";
+import { BEGIN_CHOICES } from "./begin-flow";
 
-// The three fixed choices of the begin flow. Each value is a choice of the
-// begin-choices and begin-answers collections; nothing else is stored.
-export const BEGIN_CHOICES = [
-  { value: "look around", label: "Look around" },
-  { value: "read the record", label: "Read the record" },
-  { value: "build something", label: "Build something" },
-];
+export { BEGIN_CHOICES };
 
 const row: CSSProperties = {
   display: "block",
