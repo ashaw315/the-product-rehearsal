@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getSprintCount } from "@/lib/product-metrics";
+import { getEngagement, getFeatureCount, getNorthStar, getSprintCount, getVelocity } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +12,38 @@ async function currentSprint(): Promise<number> {
   }
 }
 
+// The product's own figures for the Reach section, each awaited here. A figure
+// that can't be read shows as zero rather than failing the page.
+async function reachFigures() {
+  try {
+    const [northStar, engagement, velocity, features] = await Promise.all([
+      getNorthStar(),
+      getEngagement(),
+      getVelocity(),
+      getFeatureCount(),
+    ]);
+    return [
+      { key: "north-star", label: "North star", value: northStar },
+      { key: "engagement", label: "Engagement", value: engagement },
+      { key: "velocity", label: "Velocity", value: velocity },
+      { key: "features", label: "Features", value: features },
+    ];
+  } catch {
+    return [
+      { key: "north-star", label: "North star", value: 0 },
+      { key: "engagement", label: "Engagement", value: 0 },
+      { key: "velocity", label: "Velocity", value: 0 },
+      { key: "features", label: "Features", value: 0 },
+    ];
+  }
+}
+
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
-  const era = eraForSprint(await currentSprint());
+  const sprint = await currentSprint();
+  const era = eraForSprint(sprint);
+  // The Reach figures show from the first sprint on; the Sprint 0 homepage has none.
+  const figures = sprint > 0 ? await reachFigures() : null;
 
   return (
     <main className="pad">
@@ -99,6 +128,30 @@ export default async function Home() {
           </div>
         </Reveal>
       </Scene>
+      {figures ? (
+      <section data-element="home.reach" style={{ margin: "4rem 0 2rem" }}>
+        <h2 className="heading" style={{ margin: "0 0 2rem" }}>
+          Reach
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))", gap: "2.5rem" }}>
+          {figures.map((f) => (
+            <div key={f.key} data-element={`home.reach.${f.key}`}>
+              <p className="label" style={{ margin: "0 0 0.5rem" }}>
+                {f.label}
+              </p>
+              <p style={{ margin: 0, fontFamily: "var(--era-face)", fontSize: "3.5rem", lineHeight: 1, color: "var(--era-ink)" }}>
+                {f.value}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p style={{ margin: "2rem 0 0" }}>
+          <Link href="/reach" data-element="home.reach.link">
+            Give reach
+          </Link>
+        </p>
+      </section>
+      ) : null}
     </main>
   );
 }
