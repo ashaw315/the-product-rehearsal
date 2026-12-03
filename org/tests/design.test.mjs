@@ -184,6 +184,7 @@ test("a feature the record couldn't press goes back to the engineer as a repair"
   assert.match(re, /### \/reach\/first\n/);
   assert.doesNotMatch(re, /Change only placement, scale and color/);
   assert.match(re, /starts with "Rebalance"/);
+});
 
 test("the fallback keeps the rebalance fixes to the pages that stay, and leaves out the rest", () => {
   const dir = mkdtempSync(join(tmpdir(), "keep-fixes-"));
