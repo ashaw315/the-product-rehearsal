@@ -17,6 +17,11 @@
       "choices": ["homepage brand card", "reach section", "begin flow", "roadmap"],
       "cap": 4
     },
+    "busy-scale": {
+      "kind": "choice",
+      "label": "How busy a page feels, one to five, rated on /essence/busy",
+      "choices": ["1", "2", "3", "4", "5"]
+    },
     "brand-shadow-clear": {
       "kind": "choice",
       "label": "Yes or no: is the heading clear, asked on /brand/shadow",
