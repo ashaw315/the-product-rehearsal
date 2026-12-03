@@ -6,13 +6,23 @@ import { buttonStyle } from "./ui";
 
 // One main button for a count: each press adds one entry to the collection and
 // shows the new total. The total is the only thing the visitor sees.
-export function Press({ collection, label, initial }: { collection: string; label: string; initial: number }) {
+export function Press({
+  collection,
+  label,
+  initial,
+  choice,
+}: {
+  collection: string;
+  label: string;
+  initial: number;
+  choice?: string;
+}) {
   const [total, setTotal] = useState(initial);
   const [error, setError] = useState<string | null>(null);
 
   async function press() {
     try {
-      const tally = await send(collection, {});
+      const tally = await send(collection, choice === undefined ? {} : { choice });
       setTotal(tally.total);
       setError(null);
     } catch (caught) {

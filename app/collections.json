@@ -6,6 +6,11 @@
     "reach-presses": { "kind": "count", "cap": 20000 },
     "day-one-answers": { "kind": "choice", "choices": ["yes", "no"] },
     "reach-choose": { "kind": "choice", "choices": ["the homepage", "the record", "the flow"] },
-    "stripe-check": { "kind": "choice", "choices": ["accent", "ink", "ground", "second"] }
+    "stripe-check": { "kind": "choice", "choices": ["accent", "ink", "ground", "second"] },
+    "page-visits": {
+      "kind": "choice",
+      "cap": 50,
+      "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/where", "/essence/sizes"]
+    }
   }
 }

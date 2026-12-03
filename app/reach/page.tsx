@@ -21,6 +21,9 @@ export default async function Reach() {
         <p style={{ margin: 0 }}>
           <Link href="/reach/choose">Choose one reach</Link>
         </p>
+        <p style={{ margin: 0 }}>
+          <Link href="/reach/sizes">Visits by page</Link>
+        </p>
       </section>
     </main>
   );
