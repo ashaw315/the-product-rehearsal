@@ -157,6 +157,11 @@ export default async function Home() {
             Brand eras
           </Link>
         </section>
+        <p data-element="home.ink-link" style={{ marginTop: "2rem" }}>
+          <Link href="/essence/ink" style={{ color: "var(--era-accent)" }}>
+            Ink and sizes
+          </Link>
+        </p>
       </Scene>
     </main>
   );
