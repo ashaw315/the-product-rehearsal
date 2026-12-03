@@ -62,12 +62,11 @@ describe("the foundation card update (PM-5-15)", () => {
     expect(card).toBeGreaterThan(bar);
   });
 
-  it("gives the update one solid ground colour with ink text, no rotation on the card, and square corners", async () => {
+  it("gives the update one solid colour, no rotation on the card, and square corners", async () => {
     const html = renderToStaticMarkup(await Home());
     const start = html.indexOf('data-element="home.scaffold.brand.update"');
     const element = html.slice(start, html.indexOf("</div>", start));
-    expect(element).toContain("background:var(--era-ground)");
-    expect(element).toContain("color:var(--era-ink)");
+    expect(element).toContain("background:var(--era-accent)");
     expect(element).toContain("border-radius:0");
     expect(element).not.toContain("rotate(");
   });

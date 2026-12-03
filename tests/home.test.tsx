@@ -57,9 +57,7 @@ describe("the homepage at Sprint 0", () => {
   it("shows no dashboard: no metric tiles and no numbers beside the line", async () => {
     getSprintCount.mockResolvedValue(0);
     const html = await render();
-    // The Reach section (PM-8-3) is the one place figures appear, so the check
-    // covers the page above it.
-    expect(html.slice(0, html.indexOf('data-element="home.reach"'))).not.toMatch(/metric|velocity|engagement|north star/i);
+    expect(html).not.toMatch(/metric|velocity|engagement|north star/i);
   });
 
   it("still renders when the database can't be reached", async () => {

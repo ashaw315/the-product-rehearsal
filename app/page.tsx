@@ -1,7 +1,4 @@
-import Link from "next/link";
-import { getEngagement, getFeatureCount, getNorthStar, getSprintCount, getVelocity } from "@/lib/product-metrics";
-import { buttonStyle } from "./components/ui";
-import { readMetric } from "./components/metric-read";
+import { getSprintCount } from "@/lib/product-metrics";
 import { Deprecated, Layer, Line, Reversal, Reveal, Scaffold, Scene, eraForSprint } from "@/design";
 
 export const dynamic = "force-dynamic";
@@ -17,18 +14,6 @@ async function currentSprint(): Promise<number> {
 // The homepage. The hero holds the line, and the product is still being built.
 export default async function Home() {
   const era = eraForSprint(await currentSprint());
-  const [northStar, engagement, velocity, features] = await Promise.all([
-    readMetric(() => getNorthStar()),
-    readMetric(() => getEngagement()),
-    readMetric(() => getVelocity()),
-    readMetric(() => getFeatureCount()),
-  ]);
-  const reach = [
-    { label: "North star", value: northStar },
-    { label: "Engagement", value: engagement },
-    { label: "Velocity", value: velocity },
-    { label: "Features", value: features },
-  ];
 
   return (
     <main className="pad">
@@ -39,7 +24,7 @@ export default async function Home() {
           </div>
         </Layer>
         <Reveal>
-          <div data-element="home.scaffold" id="foundation">
+          <div data-element="home.scaffold">
             <div data-element="home.scaffold.update">
               <Reversal sprint={1} department="Essence">
                 <p className="prose">Foundation, Sprint 0</p>
@@ -48,34 +33,22 @@ export default async function Home() {
             <div data-element="home.scaffold.brand" style={{ margin: "2rem 0", maxWidth: "100%" }}>
               <div
                 data-element="home.scaffold.brand.update-slot"
-                style={{ display: "grid", width: "100%", maxWidth: "100%" }}
+                style={{ width: "66%", marginLeft: "auto", maxWidth: "100%" }}
               >
-                <Reversal sprint={8} department="Growth">
-                  <p className="label" style={{ margin: "0 0 0.5rem" }}>
-                    Updated in Sprint 8
-                  </p>
-                  <p className="prose" style={{ margin: 0 }}>
-                    This slot holds the newest decision for the brand. It sits at the full width of the card it replaces, and the
-                    decision it replaces stays visible beneath it, labeled Earlier decision.
-                  </p>
-                </Reversal>
-                <p className="label" style={{ margin: "1rem 0 0.5rem" }}>
-                  Earlier decision
-                </p>
                 <Reversal sprint={5} department="Growth">
                   <div
                     data-element="home.scaffold.brand.update"
                     style={{
                       padding: "1.25rem 1.5rem",
-                      background: "var(--era-ground)",
-                      color: "var(--era-ink)",
+                      background: "var(--era-accent)",
+                      color: "var(--era-ground)",
                       border: "1px solid var(--era-ink)",
                       borderRadius: "0",
                       maxWidth: "100%",
                       overflowWrap: "anywhere",
                     }}
                   >
-                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3, color: "var(--era-ink)" }}>
+                    <p className="label" style={{ margin: 0, fontSize: "1.5rem", lineHeight: 1.3 }}>
                       The foundation card stays square to the grid, in one solid color, with one line of type and no tilt, and it is the largest card on the page, so it is the first thing a visitor reads.
                     </p>
                   </div>
@@ -131,49 +104,6 @@ export default async function Home() {
             <Scaffold label="Building" />
             <Deprecated era={era} sprint={1} />
           </div>
-          <section data-element="home.reading" id="reading" className="prose" style={{ margin: "2.5rem 0 0" }}>
-            <p style={{ margin: "0 0 0.5rem" }}>This page is the product&apos;s record, built in public.</p>
-            <p style={{ margin: "0 0 0.5rem" }}>Each sprint adds to it, and nothing on it is removed.</p>
-            <p style={{ margin: "0 0 1.25rem" }}>Press Begin to answer one question and read the record.</p>
-            <Link data-element="home.reading.begin" data-action="main" href="/begin" style={buttonStyle}>
-              Begin
-            </Link>
-          </section>
-          <section data-element="home.reach" id="reach" style={{ margin: "3.5rem 0 0" }}>
-            <h2 className="heading" style={{ margin: "0 0 1.5rem" }}>
-              Reach
-            </h2>
-            <dl style={{ display: "grid", gridTemplateColumns: "max-content 1fr", gap: "1.25rem 2.5rem", margin: 0 }}>
-              {reach.map((f) => (
-                <div key={f.label} style={{ display: "contents" }}>
-                  <dt className="label" style={{ alignSelf: "center" }}>
-                    {f.label}
-                  </dt>
-                  <dd className="metric" style={{ margin: 0, fontSize: "2.5rem", lineHeight: 1 }}>
-                    {f.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Link data-element="home.reach.link" data-action="main" href="/reach" style={{ ...buttonStyle, marginTop: "2rem" }}>
-              Give reach
-            </Link>
-          </section>
-          <section data-element="home.brand-eras" id="brand-eras" style={{ margin: "4rem 0 0" }}>
-            <h2 className="heading" style={{ margin: "0 0 1rem" }}>
-              Where the brand has been
-            </h2>
-            <p className="prose" style={{ margin: "0 0 1.25rem" }}>
-              The eras page lists each brand restatement, oldest first, with its statement.
-            </p>
-            <Link data-element="home.brand-eras.link" href="/brand/eras" style={buttonStyle}>
-              Brand eras
-            </Link>
-          </section>
-          <footer data-element="home.footer" id="footer" style={{ margin: "4rem 0 0", display: "flex", gap: "2rem" }}>
-            <Link href="/essence/ink">Ink and sizes</Link>
-            <Link href="/essence/where">Where you are</Link>
-          </footer>
         </Reveal>
       </Scene>
     </main>
