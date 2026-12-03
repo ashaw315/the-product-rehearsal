@@ -40,6 +40,11 @@ export default async function BeginTally() {
           Back to the question
         </Link>
       </p>
+      <p style={{ marginTop: "1rem" }}>
+        <Link href="/begin/tally/result" data-action="main" data-element="begin.tally.result-link">
+          See the running totals
+        </Link>
+      </p>
     </Frame>
   );
 }
