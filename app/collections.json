@@ -50,6 +50,11 @@
       "kind": "choice",
       "choices": ["yes", "no"]
     },
+    "essence-pick": {
+      "kind": "choice",
+      "choices": ["read the record", "try the flow", "see what changed", "look at the roadmap"],
+      "cap": 9999
+    },
     "reach-visits": {
       "kind": "choice",
       "choices": ["/", "/begin", "/begin/tally", "/begin/tally/result", "/reach", "/reach/choose", "/reach/sizes", "/brand/eras", "/brand/colors", "/essence/ink", "/essence/sizes"],
