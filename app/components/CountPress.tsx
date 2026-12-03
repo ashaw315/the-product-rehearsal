@@ -10,11 +10,13 @@ export function CountPress({
   collection,
   label,
   initial,
+  large = false,
 }: {
   element: string;
   collection: string;
   label: string;
   initial: number;
+  large?: boolean;
 }) {
   const [total, setTotal] = useState(initial);
   const [failed, setFailed] = useState<string | null>(null);
@@ -31,10 +33,19 @@ export function CountPress({
 
   return (
     <div data-element={element} style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-      <button type="button" data-action="main" onClick={press} style={button}>
+      <button
+        type="button"
+        data-action="main"
+        onClick={press}
+        style={large ? { ...button, fontSize: "1.25rem", padding: "1rem 2rem" } : button}
+      >
         {label}
       </button>
-      <span className="mono" data-element={element + ".count"} style={{ color: "var(--era-ink)" }}>
+      <span
+        className={large ? "heading" : "mono"}
+        data-element={element + ".count"}
+        style={large ? { fontSize: "clamp(2.5rem, 6vw, 4rem)", lineHeight: 1, color: "var(--era-ink)" } : { color: "var(--era-ink)" }}
+      >
         {total}
       </span>
       {failed ? <p role="alert">{failed}</p> : null}
