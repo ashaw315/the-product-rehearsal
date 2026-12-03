@@ -25,6 +25,9 @@ export default async function Begin() {
         <p style={{ margin: 0 }}>
           <Link href="/">Back to the homepage</Link>
         </p>
+        <p style={{ margin: 0 }}>
+          <Link href="/begin/tally">See what other visitors chose</Link>
+        </p>
       </section>
     </main>
   );
