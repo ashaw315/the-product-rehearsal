@@ -28,6 +28,9 @@ export default async function Reach() {
           <p style={{ margin: 0 }}>
             <Link href="/reach/counts">Visitors served, counted</Link>
           </p>
+          <p style={{ margin: 0 }}>
+            <Link href="/reach/key">How to read the record</Link>
+          </p>
         </section>
       </section>
     </main>
