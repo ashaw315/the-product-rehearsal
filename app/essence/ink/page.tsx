@@ -47,6 +47,42 @@ export default async function InkLedger() {
               </li>
             ))}
           </ol>
+          <section id="ink-weight" data-element="essence.ink.weight" style={{ margin: "3rem 0 0" }}>
+            <h2 className="label" style={{ margin: "0 0 1rem" }}>
+              Ink weight
+            </h2>
+            <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.75rem" }}>
+              {[...HOME_ELEMENTS]
+                .sort((a, b) => inkValue(b) - inkValue(a))
+                .map((e, i) => {
+                  const share = inkValue(e) * 100;
+                  return (
+                    <li
+                      key={e.id}
+                      data-bar={e.id}
+                      data-width={share}
+                      style={{ display: "grid", gridTemplateColumns: "2.5rem 10rem 1fr 4rem", gap: "0.75rem", alignItems: "center" }}
+                    >
+                      <span aria-hidden="true" style={{ color: "var(--era-accent)" }}>
+                        {i + 1}
+                      </span>
+                      <span>{e.label}</span>
+                      <span style={{ display: "block", height: "0.75rem", background: "var(--era-second)" }}>
+                        <span style={{ display: "block", height: "100%", width: `${share}%`, background: "var(--era-ink)" }} />
+                      </span>
+                      <span className="mono" style={{ textAlign: "right" }}>
+                        {inkValue(e).toFixed(3)}
+                      </span>
+                    </li>
+                  );
+                })}
+            </ol>
+            <p style={{ margin: "1.25rem 0 0" }}>
+              <a href="#ink-weight" data-action="main" style={{ color: "var(--era-accent)" }}>
+                Read ink weight
+              </a>
+            </p>
+          </section>
           <p style={{ margin: "2.5rem 0 0", display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
             <Link href="/essence/sizes" style={{ color: "var(--era-accent)" }}>
               Type and weight
