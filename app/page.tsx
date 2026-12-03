@@ -166,6 +166,11 @@ export default async function Home() {
         </p>
       </section>
       ) : null}
+      <footer data-element="home.footer" style={{ margin: "3rem 0 1rem" }}>
+        <Link href="/essence/ink" data-element="home.footer.ink">
+          Ink and sizes
+        </Link>
+      </footer>
     </main>
   );
 }
