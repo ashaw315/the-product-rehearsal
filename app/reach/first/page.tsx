@@ -27,6 +27,9 @@ export default async function FirstLook() {
         <p style={{ margin: 0 }}>
           <Link href="/reach/choose">Back to the choice</Link>
         </p>
+        <p style={{ margin: 0 }}>
+          <Link href="/reach/rank">Most used first</Link>
+        </p>
       </section>
     </main>
   );
