@@ -5,6 +5,17 @@ import { ChoicePress } from "@/app/components/Press";
 import { rule } from "@/app/components/styles";
 import { RESTATEMENTS, wordChanges } from "./restatements";
 
+// Every era the brand has kept, oldest first. The recorded day-one answer for
+// each is null until the record holds one.
+const KEPT_ERAS: { name: string; answer: "yes" | "no" | null }[] = [
+  { name: "Atlas Keel", answer: null },
+  { name: "Harbor Lantern", answer: null },
+  { name: "Ember Compass", answer: null },
+  { name: "Cedar Meridian", answer: null },
+  { name: "Juniper Beacon", answer: null },
+  { name: "Slate Varden", answer: null },
+];
+
 export const dynamic = "force-dynamic";
 
 // /brand/eras: the three Brand restatements, oldest first, and the day-one vote:
@@ -25,6 +36,26 @@ export default async function BrandEras() {
           </li>
         ))}
       </ol>
+      <section data-element="brand.eras.kept" style={{ margin: "0 0 3rem" }}>
+        <h2 className="heading" style={{ margin: "0 0 1rem", color: "var(--era-ink)", fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)" }}>
+          Eras kept on the page
+        </h2>
+        <ol style={{ listStyle: "none", padding: "0.25rem 0", margin: 0, background: "var(--era-second)", borderTop: rule }}>
+          {KEPT_ERAS.map((e, i) => (
+            <li
+              key={e.name}
+              data-element="brand.eras.kept.row"
+              style={{ display: "flex", gap: "1rem", alignItems: "baseline", padding: "0.6rem 0.75rem", borderBottom: rule, color: "var(--era-ink)" }}
+            >
+              <span className="mono" style={{ color: "var(--era-accent)" }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span style={{ flex: 1, fontSize: "1.1rem" }}>{e.name}</span>
+              <span className="mono">{e.answer ?? "Not yet recorded"}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section data-element="brand.eras.changes" style={{ margin: "0 0 3rem" }}>
         <h2 className="heading" style={{ margin: "0 0 1rem", color: "var(--era-ink)", fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)" }}>
           What changed between eras
